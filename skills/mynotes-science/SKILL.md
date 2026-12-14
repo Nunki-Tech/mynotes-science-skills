@@ -51,6 +51,8 @@ Los argumentos exactos de cada herramienta están en `references/herramientas.md
 | `NOTA_NO_ENCONTRADA` | Volver a buscar; el id puede ser antiguo. |
 | `VALIDACION_INVALIDA` con ruta (`preguntas[3].respuesta`) | Corregir ese campo y reenviar. |
 | `EDGE_TIMEOUT` | Reintentar una vez; si persiste, pedir que la pestaña esté activa. |
+| `LIMITE_EXCEDIDO` | Pedir menos (`limite`) o paginar con `cursor`. |
+| Error con `reintentable: true` en `structuredContent` | Se puede reintentar sin cambiar la petición; si es `false`, explica el motivo a la persona. |
 
 ## Skills de módulo
 
