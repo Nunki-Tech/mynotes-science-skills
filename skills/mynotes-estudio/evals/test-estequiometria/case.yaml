@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: test-estequiometria
+expected_outcome: |
+  Busca y lee las notas, consulta el banco, propone un test como borrador con tipos de cálculo y retroalimentación, y dice que se revise en la bandeja.

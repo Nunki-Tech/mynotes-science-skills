@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: app-cerrada
+expected_outcome: |
+  Ante APP_NO_CONECTADA pide abrir la app y reintentar; organiza con buscar/mover; el borrado requiere confirmación en la app.

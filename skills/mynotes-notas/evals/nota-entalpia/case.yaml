@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: nota-entalpia
+expected_outcome: |
+  Localiza el cuaderno, evita duplicados, propone la nota como borrador con LaTeX, tabla GFM y bloque smiles.

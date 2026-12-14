@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: refuerzo-fallos
+expected_outcome: |
+  Lee los resultados agregados, identifica temas flojos y propone un mazo o test de refuerzo como borrador.
