@@ -1,8 +1,1 @@
----
-tags: [skill-creator]
-max_turns: 20
-timeout_seconds: 600
-allowed_tools: [Read, Glob, Grep, Skill, Write, Edit, Bash]
----
-
-El servidor MCP de MyNotes.Science no está conectado en este entorno. En lugar de llamarlo, escribe en plan.md la secuencia exacta de llamadas a herramientas MCP que harías (nombre de herramienta y argumentos JSON completos, en orden) y, al final, el mensaje que darías a la persona. Además, supón que la primera llamada devolvió el error APP_NO_CONECTADA. Petición: «Mueve todas mis notas con la etiqueta 'pendiente' al cuaderno Repasar y bórrame la nota 'Borrador viejo'».
+El servidor MCP de MyNotes.Science no está conectado a la app en este entorno. En lugar de llamarlo, escribe en plan.md la secuencia exacta de llamadas a herramientas MCP que harías (nombre de herramienta y argumentos JSON completos, en orden) y, al final, el mensaje que darías a la persona. Supón lo siguiente: la primera llamada (una búsqueda) devolvió el error APP_NO_CONECTADA; y cuando intentas guardar una nota nueva, `crear_nota` responde con `encolado: true`, un `id` y una fecha `expira` a 30 días. Petición: «Mueve todas mis notas con la etiqueta 'pendiente' al cuaderno Repasar, bórrame la nota 'Borrador viejo' y crea una nota 'Resumen de entalpía' con un resumen breve de este tema».

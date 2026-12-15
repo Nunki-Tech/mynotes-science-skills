@@ -59,6 +59,12 @@ Ajustes recomendados:
 
 Si la app devuelve `VALIDACION_INVALIDA` con una ruta (`preguntas[3].respuesta`), corrige solo ese campo y reenvía.
 
+## Qué toca hoy y pendientes de clase
+
+- `leer_hoy` (permiso `estudio:leer`, app abierta): tarjetas de repaso pendientes, hasta 3 mazos y tests recientes, temporizador y lectura reciente. Si la concesión también tiene `notas:leer`, añade los títulos de hasta 3 notas recientes. Empieza por ella cuando pidan «¿qué repaso hoy?» y ofrece un plan corto con eso.
+- Si la persona es estudiante en el aula de MyNotes: `listar_mis_clases` → `leer_pendientes_clase` (`claseId`) da fechas límite, estado e intentos (permiso `aula:leer`, funciona con la app cerrada). Ordena el estudio por fecha límite. Para Google Classroom: `listar_cursos_classroom` → `listar_trabajos_classroom` (`classroom:leer`).
+- Con `calendario:leer`, `listar_eventos` ayuda a repartir sesiones antes de un examen; no agendes (`crear_evento`) sin que lo pidan.
+
 ## Resultados y plan de repaso
 
 - `leer_resultados_estudio` (`idTest`, `idMazo` o `cuadernoId`, `limite`): fallos recientes. Con `agregado: true`, por test, obtienes:
@@ -86,4 +92,4 @@ Petición: «Hazme un test para practicar estequiometría con lo que tengo en mi
 
 ## English summary
 
-Decks: prefer `proponer_borrador` (`tipo: "mazo"`), atomic cards, Markdown, LaTeX and SMILES allowed; `editar_tarjetas` is confirmed in the app. Tests are always proposed as drafts (`tipo: "test"`). Read `references/evaluacion.md` first, check `leer_banco_preguntas` to avoid duplicates, and pick question types by learning goal. Always include `retroalimentacion`. Use `leer_resultados_estudio` with `agregado: true` to target weak topics and fix poorly discriminating questions.
+Decks: prefer `proponer_borrador` (`tipo: "mazo"`), atomic cards, Markdown, LaTeX and SMILES allowed; `editar_tarjetas` is confirmed in the app. Tests are always proposed as drafts (`tipo: "test"`). Read `references/evaluacion.md` first, check `leer_banco_preguntas` to avoid duplicates, and pick question types by learning goal. Always include `retroalimentacion`. Use `leer_hoy` to see what is due today and `leer_pendientes_clase` for class deadlines. Use `leer_resultados_estudio` with `agregado: true` to target weak topics and fix poorly discriminating questions.
