@@ -41,7 +41,7 @@ Los argumentos exactos de cada herramienta están en `references/herramientas.md
 
 ## Buzón cifrado: la app está cerrada
 
-Si `crear_nota`, `importar_markdown` o `proponer_borrador` devuelven `encolado: true`, el contenido se cifró extremo a extremo (ECDH P-256 + HKDF-SHA-256 + AES-256-GCM) y espera en un buzón que solo la app puede abrir. **No digas que la nota ya existe.** Di que llegará como borrador a la bandeja cuando la persona abra MyNotes.Science y que podrá aceptarlo o descartarlo; caduca a los 30 días si no lo abre (límite: 200 pendientes y 256 KB por petición). Las lecturas y lo que pide confirmación (`editar_nota`, `borrar_nota`, `mover_nota`…) no se encolan y siguen respondiendo `APP_NO_CONECTADA`. Detalle en `references/herramientas.md`.
+Si `proponer_borrador`, `crear_nota`, `importar_markdown`, `etiquetar_nota`, `fijar_nota` o `crear_cuaderno` devuelven `encolado: true`, el contenido se cifró extremo a extremo (ECDH P-256 + HKDF-SHA-256 + AES-256-GCM) y espera en un buzón que solo la app puede abrir. **No digas que la nota ya existe.** Di que llegará a la app (las notas, como borrador en la bandeja) cuando la persona abra MyNotes.Science y que podrá aceptarlo o descartarlo; caduca a los 30 días si no lo abre (límite: 200 pendientes y 256 KB por petición). Las lecturas y lo que pide confirmación (`editar_nota`, `borrar_nota`, `mover_nota`…) no se encolan y siguen respondiendo `APP_NO_CONECTADA`. Detalle en `references/herramientas.md`.
 
 ## Flujo recomendado
 

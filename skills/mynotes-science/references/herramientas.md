@@ -69,7 +69,7 @@ Solo metadatos: los nombres de clases y de personas van cifrados y no se devuelv
 | Herramienta | Argumentos | Devuelve / efecto |
 |---|---|---|
 | `listar_mis_clases` | — | Clases de la persona con `claseId`, rol (docente o estudiante), si es propietaria y si está archivada. |
-| `leer_pendientes_clase` | `claseId` (UUID de `listar_mis_clases`) | Para el **estudiante**: tareas con fecha límite, estado de entrega (asignada, recibida, entregada, corregida) e intentos. Sin nombres ni contenido. |
+| `leer_pendientes_clase` | `claseId` (UUID de `listar_mis_clases`) | Para el **estudiante**: tareas con fecha límite, estado de entrega (asignada, recibida, entregada, corregida) e intentos. Sin nombres ni contenido. Para quien es docente de la clase devuelve la lista vacía: usa `resumen_entregas_clase`. |
 | `resumen_entregas_clase` | `claseId` | Para el **docente**: por cada tarea, recuentos de entregas por estado (asignada, recibida, entregada, corregida, solución liberada). Sin nombres ni contenido. Sin ser docente de la clase: `ROL_REQUERIDO`. |
 
 Empieza siempre por `listar_mis_clases` para obtener ids reales y comprobar el rol. Un `claseId` inexistente o ajeno puede responder `NO_ENCONTRADO`.
