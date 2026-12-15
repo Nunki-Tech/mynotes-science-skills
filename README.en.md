@@ -12,27 +12,35 @@ The skills are written in Spanish, with an English summary at the end of each `S
 
 | Skill | What it covers |
 |---|---|
-| [`mynotes-science`](skills/mynotes-science/SKILL.md) | Main skill: how the connection works (app open, permissions, drafts inbox), which tool to use, and common errors. |
+| [`mynotes-science`](skills/mynotes-science/SKILL.md) | Main skill: how the connection works (app open, permissions, drafts inbox, encrypted mailbox), which tool to use, and common errors. |
 | [`mynotes-notas`](skills/mynotes-notas/SKILL.md) | Creating, importing, editing and organising notes and notebooks (Markdown, LaTeX, tables, SMILES, whiteboards). |
-| [`mynotes-estudio`](skills/mynotes-estudio/SKILL.md) | Flashcard decks, tests and exams, the question bank, and study results. |
-
-More module skills will be added as the MCP server supports them: formulas and CAS, chemistry, PDF reading, Python, Lean, and the classroom for teachers.
+| [`mynotes-estudio`](skills/mynotes-estudio/SKILL.md) | Decks, tests and exams, the question bank, results, chat review (`practicar`), statistics, pomodoro and study plan. |
+| [`mynotes-calculo`](skills/mynotes-calculo/SKILL.md) | Symbolic maths and units, plots, formula search and insertion, and chemistry (molar mass, SMILES, substructure). |
+| [`mynotes-lectura`](skills/mynotes-lectura/SKILL.md) | PDFs and EPUBs: read by page or chapter, list and create marks, summarise with the `resumir_lectura` prompt. |
+| [`mynotes-grafo`](skills/mynotes-grafo/SKILL.md) | Global search, link graph, linking notes and bibliography (DOI, BibTeX, ISBN). |
+| [`mynotes-python-lean`](skills/mynotes-python-lean/SKILL.md) | Python notebooks (run cells with confirmation and `idEjecucion`) and Lean proofs. |
+| [`mynotes-tinta`](skills/mynotes-tinta/SKILL.md) | Read handwritten ink, convert it to LaTeX or blocks, and create Mermaid diagrams or maps. |
+| [`mynotes-aula-docente`](skills/mynotes-aula-docente/SKILL.md) | For teachers: members, tasks, submissions, corrections and invitations, always via draft or in-app confirmation. |
 
 ## Server tools
 
-There are 33 tools; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
+There are 73 tools and 12 prompts; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
 
 | Area | Tools |
 |---|---|
 | Notes and notebooks | `buscar_notas`, `leer_nota`, `listar_cuadernos`, `crear_nota`, `importar_markdown`, `editar_nota`, `borrar_nota`, `crear_cuaderno`, `renombrar_cuaderno`, `mover_nota`, `etiquetar_nota`, `fijar_nota`, `leer_tablero` |
-| Study | `leer_mazo`, `leer_test`, `crear_tarjetas`, `editar_tarjetas`, `leer_banco_preguntas`, `leer_resultados_estudio`, `proponer_borrador` |
-| Today | `leer_hoy` |
-| Calendar and Google Classroom | `listar_eventos`, `crear_evento`, `listar_cursos_classroom`, `listar_trabajos_classroom` |
-| MyNotes classroom | `listar_mis_clases`, `leer_pendientes_clase`, `resumen_entregas_clase` |
-| Proposals | `listar_propuestas`, `leer_propuesta`, `crear_propuesta` |
-| Account | `mi_cuenta`, `mis_creditos` |
+| Drafts and study | `proponer_borrador`, `crear_tarjetas`, `editar_tarjetas`, `leer_mazo`, `leer_test`, `leer_banco_preguntas`, `leer_resultados_estudio`, `listar_mazos`, `listar_tests`, `repasos_pendientes`, `estadisticas_estudio`, `practicar`, `suspender_tarjeta`, `reiniciar_tarjeta` |
+| Pomodoro and Today | `iniciar_pomodoro`, `pausar_pomodoro`, `estado_pomodoro`, `leer_hoy` |
+| Calculation and chemistry | `calcular`, `graficar`, `buscar_formula`, `insertar_formula`, `describir_molecula`, `buscar_molecula`, `insertar_molecula` |
+| Readings | `listar_lecturas`, `leer_lectura`, `leer_marcas`, `crear_marca` |
+| Search, graph and bibliography | `buscar`, `leer_grafo`, `enlazar_notas`, `leer_bibliografia`, `agregar_referencia` |
+| Python and Lean | `listar_cuadernos_python`, `leer_cuaderno_python`, `ejecutar_celda`, `proponer_cuaderno_python`, `comprobar_lean`, `proponer_demostracion` |
+| Ink and diagrams | `leer_lienzo`, `convertir_tinta`, `crear_diagrama` |
+| Teacher classroom | `listar_miembros`, `proponer_tarea`, `leer_entrega`, `proponer_correccion`, `invitar_alumnos` |
+| Student classroom and Google | `listar_mis_clases`, `leer_pendientes_clase`, `resumen_entregas_clase`, `listar_eventos`, `crear_evento`, `listar_cursos_classroom`, `listar_trabajos_classroom` |
+| Proposals and account | `listar_propuestas`, `leer_propuesta`, `crear_propuesta`, `mi_cuenta`, `mis_creditos` |
 
-**Encrypted mailbox.** If your app is closed, note writes (`crear_nota`, `importar_markdown`, `proponer_borrador`, tags, pins and new notebooks) do not fail: the content is end-to-end encrypted and waits in a mailbox that only your app can open. The assistant receives `encolado: true` and should tell you it will arrive as a draft in your inbox when you open MyNotes.Science; if you never open it, it expires after 30 days. Reads and anything that needs confirmation still require the open app.
+**Encrypted mailbox.** If your app is closed, the 15 queueable writes (`proponer_borrador`, `crear_nota`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas` and `agregar_referencia`) do not fail: the content is end-to-end encrypted and waits in a mailbox that only your app can open. The assistant receives `encolado: true` and should tell you it will arrive in your app (drafts in the inbox) when you open MyNotes.Science; if you never open it, it expires after 30 days. Reads, `practicar`, `ejecutar_celda`, `invitar_alumnos` and anything that needs confirmation still require the open app.
 
 ## 1. Connect the MCP server
 

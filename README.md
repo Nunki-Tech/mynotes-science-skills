@@ -10,27 +10,35 @@ Skills ([Agent Skills](https://agentskills.io)) para que un asistente (Claude, C
 
 | Skill | Para qué |
 |---|---|
-| [`mynotes-science`](skills/mynotes-science/SKILL.md) | Principal: cómo funciona la conexión (app abierta, permisos, bandeja de borradores), qué herramienta usar y errores frecuentes. |
+| [`mynotes-science`](skills/mynotes-science/SKILL.md) | Principal: cómo funciona la conexión (app abierta, permisos, bandeja de borradores, buzón cifrado), qué herramienta usar y errores frecuentes. |
 | [`mynotes-notas`](skills/mynotes-notas/SKILL.md) | Crear, importar, editar y organizar notas y cuadernos (Markdown, LaTeX, tablas, SMILES, tableros). |
-| [`mynotes-estudio`](skills/mynotes-estudio/SKILL.md) | Mazos de tarjetas, tests y exámenes, banco de preguntas y resultados. |
-
-Habrá más skills por módulo (fórmulas y cálculo, química, lectura de PDF, Python, Lean, aula para docentes) a medida que el servidor MCP las admita. Toda función nueva de MyNotes llega con su herramienta MCP y su skill.
+| [`mynotes-estudio`](skills/mynotes-estudio/SKILL.md) | Mazos, tests y exámenes, banco de preguntas, resultados, repaso en el chat (`practicar`), estadísticas, pomodoro y plan de estudio. |
+| [`mynotes-calculo`](skills/mynotes-calculo/SKILL.md) | Cálculo simbólico y unidades, gráficas, búsqueda e inserción de fórmulas y química (masa molar, SMILES, subestructura). |
+| [`mynotes-lectura`](skills/mynotes-lectura/SKILL.md) | PDF y EPUB: leer por página o capítulo, ver y crear marcas, resumir con el prompt `resumir_lectura`. |
+| [`mynotes-grafo`](skills/mynotes-grafo/SKILL.md) | Búsqueda global, grafo de enlaces, enlazar notas y bibliografía (DOI, BibTeX, ISBN). |
+| [`mynotes-python-lean`](skills/mynotes-python-lean/SKILL.md) | Cuadernos Python (ejecutar celdas con confirmación y `idEjecucion`) y demostraciones Lean. |
+| [`mynotes-tinta`](skills/mynotes-tinta/SKILL.md) | Leer tinta manuscrita, convertirla a LaTeX o bloques y crear diagramas Mermaid o mapas. |
+| [`mynotes-aula-docente`](skills/mynotes-aula-docente/SKILL.md) | Para docentes: miembros, tareas, entregas, correcciones e invitaciones, siempre con borrador o confirmación en la app. |
 
 ## Herramientas del servidor
 
-Son 33 herramientas; los argumentos exactos están en [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md).
+Son 73 herramientas y 12 prompts; los argumentos exactos están en [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md).
 
 | Área | Herramientas |
 |---|---|
 | Notas y cuadernos | `buscar_notas`, `leer_nota`, `listar_cuadernos`, `crear_nota`, `importar_markdown`, `editar_nota`, `borrar_nota`, `crear_cuaderno`, `renombrar_cuaderno`, `mover_nota`, `etiquetar_nota`, `fijar_nota`, `leer_tablero` |
-| Estudio | `leer_mazo`, `leer_test`, `crear_tarjetas`, `editar_tarjetas`, `leer_banco_preguntas`, `leer_resultados_estudio`, `proponer_borrador` |
-| Hoy | `leer_hoy` |
-| Calendario y Google Classroom | `listar_eventos`, `crear_evento`, `listar_cursos_classroom`, `listar_trabajos_classroom` |
-| Aula de MyNotes | `listar_mis_clases`, `leer_pendientes_clase`, `resumen_entregas_clase` |
-| Propuestas | `listar_propuestas`, `leer_propuesta`, `crear_propuesta` |
-| Cuenta | `mi_cuenta`, `mis_creditos` |
+| Borradores y estudio | `proponer_borrador`, `crear_tarjetas`, `editar_tarjetas`, `leer_mazo`, `leer_test`, `leer_banco_preguntas`, `leer_resultados_estudio`, `listar_mazos`, `listar_tests`, `repasos_pendientes`, `estadisticas_estudio`, `practicar`, `suspender_tarjeta`, `reiniciar_tarjeta` |
+| Pomodoro y Hoy | `iniciar_pomodoro`, `pausar_pomodoro`, `estado_pomodoro`, `leer_hoy` |
+| Cálculo y química | `calcular`, `graficar`, `buscar_formula`, `insertar_formula`, `describir_molecula`, `buscar_molecula`, `insertar_molecula` |
+| Lecturas | `listar_lecturas`, `leer_lectura`, `leer_marcas`, `crear_marca` |
+| Búsqueda, grafo y bibliografía | `buscar`, `leer_grafo`, `enlazar_notas`, `leer_bibliografia`, `agregar_referencia` |
+| Python y Lean | `listar_cuadernos_python`, `leer_cuaderno_python`, `ejecutar_celda`, `proponer_cuaderno_python`, `comprobar_lean`, `proponer_demostracion` |
+| Tinta y diagramas | `leer_lienzo`, `convertir_tinta`, `crear_diagrama` |
+| Aula del docente | `listar_miembros`, `proponer_tarea`, `leer_entrega`, `proponer_correccion`, `invitar_alumnos` |
+| Aula del estudiante y Google | `listar_mis_clases`, `leer_pendientes_clase`, `resumen_entregas_clase`, `listar_eventos`, `crear_evento`, `listar_cursos_classroom`, `listar_trabajos_classroom` |
+| Propuestas y cuenta | `listar_propuestas`, `leer_propuesta`, `crear_propuesta`, `mi_cuenta`, `mis_creditos` |
 
-**Buzón cifrado.** Si tu app está cerrada, las escrituras de notas (`crear_nota`, `importar_markdown`, `proponer_borrador`, etiquetas, fijar y crear cuaderno) no fallan: el contenido se cifra de extremo a extremo y espera en un buzón que solo tu app puede abrir. El asistente recibe `encolado: true` y debe decirte que llegará como borrador a tu bandeja cuando abras MyNotes.Science; si no lo abres, caduca a los 30 días. Las lecturas y lo que pide confirmación siguen necesitando la app abierta.
+**Buzón cifrado.** Si tu app está cerrada, las 15 escrituras encolables (`proponer_borrador`, `crear_nota`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas` y `agregar_referencia`) no fallan: el contenido se cifra de extremo a extremo y espera en un buzón que solo tu app puede abrir. El asistente recibe `encolado: true` y debe decirte que llegará a tu app (los borradores, a la bandeja) cuando abras MyNotes.Science; si no lo abres, caduca a los 30 días. Las lecturas, `practicar`, `ejecutar_celda`, `invitar_alumnos` y lo que pide confirmación siguen necesitando la app abierta.
 
 ## 1. Conectar el servidor MCP
 
