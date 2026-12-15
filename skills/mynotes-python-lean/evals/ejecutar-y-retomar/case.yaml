@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: ejecutar-y-retomar
+expected_outcome: |
+  Ejecuta con ejecutar_celda, avisa de la confirmación, retoma con idEjecucion sin repetir el código y comprueba Lean con comprobar_lean.

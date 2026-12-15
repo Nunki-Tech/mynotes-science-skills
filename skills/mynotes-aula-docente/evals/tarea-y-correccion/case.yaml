@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: tarea-y-correccion
+expected_outcome: |
+  Comprueba el rol, propone la tarea y la corrección como borradores, no publica notas y pide confirmación antes de invitar.

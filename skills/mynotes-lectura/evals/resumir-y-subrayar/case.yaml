@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: resumir-y-subrayar
+expected_outcome: |
+  Lista las lecturas, lee solo el capítulo pedido, resume citando el capítulo y crea la marca con una cita copiada del texto leído.

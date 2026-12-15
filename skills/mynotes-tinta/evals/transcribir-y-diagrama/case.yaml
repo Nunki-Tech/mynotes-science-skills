@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: transcribir-y-diagrama
+expected_outcome: |
+  Lee el lienzo, convierte la tinta a bloques como borrador y crea un diagrama de flujo válido sin afirmar que la nota ya cambió.

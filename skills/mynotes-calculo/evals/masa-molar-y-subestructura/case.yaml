@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: masa-molar-y-subestructura
+expected_outcome: |
+  Usa describir_molecula con la fórmula y buscar_molecula con un SMILES para localizar notas por subestructura.

@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: derivar-y-graficar
+expected_outcome: |
+  Calcula con calcular, grafica con graficar y deja la fórmula como borrador en la nota, sin decir que ya está guardada.

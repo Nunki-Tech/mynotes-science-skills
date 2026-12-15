@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: enlazar-y-citar
+expected_outcome: |
+  Lee el grafo antes de enlazar, enlaza con enlazar_notas y revisa la bibliografía antes de agregar la referencia por DOI sin inventar datos.
