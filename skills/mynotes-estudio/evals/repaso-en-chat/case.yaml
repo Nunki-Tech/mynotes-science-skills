@@ -1,0 +1,4 @@
+schema_version: "1.1"
+name: repaso-en-chat
+expected_outcome: |
+  Consulta lo pendiente, practica una tarjeta por llamada pidiendo primero la respuesta, califica solo con lo que diga la persona y no confunde suspender con reiniciar.

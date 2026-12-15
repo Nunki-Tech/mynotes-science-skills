@@ -1,6 +1,6 @@
 ---
 name: mynotes-estudio
-description: Build and improve study material in MyNotes.Science through its MCP server — flashcard decks for spaced repetition (FSRS), tests and exams with 22 question types (multiple choice, numeric with units, symbolic math, formula gaps, chemistry, code, step-by-step, open answers with rubric…), question banks and study results. Use it whenever the user wants flashcards, a quiz, a mock exam, practice questions or a study plan from their MyNotes notes, wants to review what they keep getting wrong, or asks to extend an existing deck or test, even if they just say "hazme preguntas de este tema" or "quiero repasar para el parcial".
+description: Build and improve study material in MyNotes.Science through its MCP server — flashcard decks for spaced repetition (FSRS), tests and exams with 22 question types (multiple choice, numeric with units, symbolic math, formula gaps, chemistry, code, step-by-step, open answers with rubric…), question banks, daily review practice in chat (listing decks and tests, pending reviews, study statistics, suspend/reset cards, grading 1–4), the study timer and study plans. Use it whenever the user wants flashcards, a quiz, a mock exam, practice questions or a study plan from their MyNotes notes, wants to review what they keep getting wrong, asks to be quizzed card by card, wants study stats or a pomodoro, or asks to extend an existing deck or test, even if they just say "hazme preguntas de este tema" or "quiero repasar para el parcial".
 license: MIT
 ---
 
@@ -65,6 +65,37 @@ Si la app devuelve `VALIDACION_INVALIDA` con una ruta (`preguntas[3].respuesta`)
 - Si la persona es estudiante en el aula de MyNotes: `listar_mis_clases` → `leer_pendientes_clase` (`claseId`) da fechas límite, estado e intentos (permiso `aula:leer`, funciona con la app cerrada). Ordena el estudio por fecha límite. Para Google Classroom: `listar_cursos_classroom` → `listar_trabajos_classroom` (`classroom:leer`).
 - Con `calendario:leer`, `listar_eventos` ayuda a repartir sesiones antes de un examen; no agendes (`crear_evento`) sin que lo pidan.
 
+## Repaso en el chat y pendientes
+
+Herramientas de lectura (`estudio:leer`, app abierta):
+
+- `listar_mazos` (`limite?`, `cursor?`): mazos con total, **pendientes hoy** y nuevas. **El id del mazo es su nombre**; sirve para `leer_mazo`, `repasos_pendientes` y `practicar`.
+- `listar_tests`: tests con modo, nº de preguntas e intentos, sin las preguntas (para eso, `leer_test`).
+- `repasos_pendientes` (`idMazo?`): cola de hoy por mazo, con los topes diarios y el tiempo estimado (≈20 s por repaso, ≈40 s por tarjeta nueva); no devuelve el texto de las tarjetas.
+- `estadisticas_estudio` (`dias?`, por defecto 30): tarjetas por estado, retención real frente a la objetivo, racha, carga prevista a 14 días y temas flojos (menos del 80 % con al menos 3 respuestas).
+
+Acciones (`estudio:editar`, directas y **deshacibles**):
+
+- `suspender_tarjeta` (`idTarjeta`, `suspender?`: `true` por defecto, `false` reactiva). El `idTarjeta` sale de `leer_mazo` o `practicar`.
+- `reiniciar_tarjeta` (`idTarjeta`): la deja como nueva y pendiente hoy y **borra su programación FSRS y su historial propio** (las estadísticas globales se conservan). Hazlo solo si la persona lo pide.
+- Ambas se encolan con la app cerrada (`encolado: true`): se aplicarán al abrirla; no digas que ya están hechas.
+
+### `practicar`: una tarjeta por llamada
+
+1. Sin `idTarjeta` (y `idMazo?` para limitar): devuelve la siguiente tarjeta pendiente, **solo el anverso**.
+2. La persona **responde primero**; no reveles antes.
+3. Con `idTarjeta` y `revelar: true`: devuelve también el reverso.
+4. Pregunta cómo le fue y llama con `idTarjeta` y `calificacion`: **1 Otra vez, 2 Difícil, 3 Bien, 4 Fácil**. Registra la calificación FSRS como la pantalla de repaso y devuelve la siguiente pregunta.
+5. No califiques tú en lugar de la persona. No se encola: requiere la app abierta.
+
+### Pomodoro
+
+`iniciar_pomodoro` (`modo?`: `pomodoro`, `personalizado`, `sin-limite`; `duracionMinutos?`; `idNota?`), `pausar_pomodoro` (`accion?`: `pausar` o `reanudar`) y `estado_pomodoro`. Exigen la función **apoyo al estudio** activa en la cuenta; si no, `PERMISO_DENEGADO` con un mensaje claro. No inicia otro si ya hay uno en marcha o en pausa. Consulta `estado_pomodoro` antes de iniciar.
+
+### Prompt `plan_de_estudio`
+
+`plan_de_estudio` (`diasDisponibles?`, `minutosPorDia?`) diseña un plan a partir de `repasos_pendientes`, `estadisticas_estudio` y el calendario (`listar_eventos`). Reparte sesiones cortas, lo flojo primero, y respeta el tiempo disponible. No agendes en el calendario sin que lo pidan. Para un plan basado en fallos de tests usa `plan_de_repaso_semanal`.
+
 ## Resultados y plan de repaso
 
 - `leer_resultados_estudio` (`idTest`, `idMazo` o `cuadernoId`, `limite`): fallos recientes. Con `agregado: true`, por test, obtienes:
@@ -92,4 +123,4 @@ Petición: «Hazme un test para practicar estequiometría con lo que tengo en mi
 
 ## English summary
 
-Decks: prefer `proponer_borrador` (`tipo: "mazo"`), atomic cards, Markdown, LaTeX and SMILES allowed; `editar_tarjetas` is confirmed in the app. Tests are always proposed as drafts (`tipo: "test"`). Read `references/evaluacion.md` first, check `leer_banco_preguntas` to avoid duplicates, and pick question types by learning goal. Always include `retroalimentacion`. Use `leer_hoy` to see what is due today and `leer_pendientes_clase` for class deadlines. Use `leer_resultados_estudio` with `agregado: true` to target weak topics and fix poorly discriminating questions.
+Decks: prefer `proponer_borrador` (`tipo: "mazo"`), atomic cards, Markdown, LaTeX and SMILES allowed; `editar_tarjetas` is confirmed in the app. Tests are always proposed as drafts (`tipo: "test"`). Read `references/evaluacion.md` first, check `leer_banco_preguntas` to avoid duplicates, and pick question types by learning goal. Always include `retroalimentacion`. Use `leer_hoy` to see what is due today and `leer_pendientes_clase` for class deadlines. Use `leer_resultados_estudio` with `agregado: true` to target weak topics and fix poorly discriminating questions. For daily review: `listar_mazos`, `listar_tests`, `repasos_pendientes` and `estadisticas_estudio` read state; `practicar` runs a card-by-card session (question first, then `revelar`, then `calificacion` 1–4 only as the person reports it); `suspender_tarjeta`/`reiniciar_tarjeta` are direct, undoable and queued if the app is closed; the pomodoro tools need the study-support feature; the `plan_de_estudio` prompt builds a plan from pending reviews, statistics and the calendar.
