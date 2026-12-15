@@ -15,7 +15,7 @@ Requiere el servidor MCP conectado y la **app abierta** (ver **mynotes-science**
 | `calcular`, `graficar` | `calculo:usar` |
 | `buscar_formula`, `buscar_molecula` | `notas:leer` |
 | `insertar_formula`, `insertar_molecula` | `notas:crear` |
-| `describir_molecula` | el catálogo no la liga a un ámbito concreto; si responde «Permiso requerido», explica cuál falta |
+| `describir_molecula` | `calculo:usar` (no lee notas) |
 
 ## Calcular
 

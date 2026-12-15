@@ -40,7 +40,7 @@ Requiere el servidor MCP conectado (ver **mynotes-science**). Las lecturas y la 
 
 ## Permisos
 
-Las fuentes consultadas no fijan un ámbito propio para estas herramientas: si una responde «Permiso requerido: X», explica el ámbito X y que puede concederlo en Ajustes → Asistentes.
+`buscar`, `leer_grafo` y `leer_bibliografia` exigen `notas:leer`; `enlazar_notas` y `agregar_referencia` exigen `notas:editar` (se aplican directo, se pueden deshacer y con la app cerrada se encolan en el buzón). Si una responde «Permiso requerido: X», explica el ámbito X y que puede concederlo en Ajustes → Asistentes.
 
 ## Ejemplo
 

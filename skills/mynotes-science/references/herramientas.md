@@ -118,11 +118,13 @@ Prompt `resumir_lectura` (`idLectura`, `desde`, `hasta`, `texto`).
 | `graficar` | `calculo:usar` | `expresion?`, `datos?`, `csv?`, `desde?`, `hasta?`, `titulo?` | Puntos y descripción de la gráfica. |
 | `buscar_formula` | `notas:leer` | `consulta`, `cuadernoId?`, `cursor?` | Fórmulas encontradas en notas. |
 | `insertar_formula` | `notas:crear` | `idNota`, `latex`, `enBloque?`, `comentario?` | Borrador en la bandeja. No encolable. |
-| `describir_molecula` | — | `smiles?`, `formula?` | Fórmula, masa molar y propiedades. |
+| `describir_molecula` | `calculo:usar` | `smiles?`, `formula?` | Fórmula, masa molar y propiedades. |
 | `buscar_molecula` | `notas:leer` | `consulta`, `cursor?` | Por subestructura (SMILES) o por texto. |
 | `insertar_molecula` | `notas:crear` | `idNota`, `smiles`, `nombre?`, `comentario?` | Borrador en la bandeja. No encolable. |
 
 ## Búsqueda, grafo y bibliografía (app abierta)
+
+Permisos: `buscar`, `leer_grafo` y `leer_bibliografia` con `notas:leer`; `enlazar_notas` y `agregar_referencia` con `notas:editar`.
 
 | Herramienta | Argumentos | Devuelve / efecto |
 |---|---|---|
