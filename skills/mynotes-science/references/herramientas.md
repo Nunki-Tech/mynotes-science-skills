@@ -41,6 +41,15 @@ Argumentos exactos (con `?` los opcionales) y lo que devuelven. Si el cliente mu
 |---|---|---|
 | `proponer_borrador` | `tipo` (`nota` \| `test` \| `mazo` \| `tablero`), `titulo`, `cuadernoId?`, `comentario?`; según el tipo: `contenidoMarkdown` e `idNota?` (nota), `tarjetas` (mazo), `descripcion`, `preguntas`, `ajustes`, `idTest?`, `guardarEnBanco?` (test), `tablero` e `idNota?` (tablero) | Llega a la bandeja de la app (Ajustes → Asistentes). No se guarda hasta que la persona acepta. |
 
+## Cuenta (permiso `cuenta:leer`, funcionan con la app cerrada)
+
+| Herramienta | Argumentos | Devuelve |
+|---|---|---|
+| `mi_cuenta` | — | `{ plan: { clave, nombre }, estado, periodo?, funciones, mcp: { usadas, limite, restantes, reinicio } }`: plan, funciones activas y llamadas MCP del día. Sin correos ni datos personales. |
+| `mis_creditos` | — | `{ saldo, reservado, deuda, cupoPeriodo, consumoMes, vence?, recargas: { cantidad, creditos } }` |
+
+**Cuota diaria.** Cada llamada a cualquier herramienta consume una de la cuota MCP del día (Gratis 200, Pro 2000, Institución 10 000; se reinicia a medianoche UTC). Agrupa el trabajo: busca una vez y lee solo lo necesario.
+
 ## Recursos
 
 `mynotes://ayuda/formatos`, `mynotes://ayuda/evaluacion`, `mynotes://ayuda/tablero`.
