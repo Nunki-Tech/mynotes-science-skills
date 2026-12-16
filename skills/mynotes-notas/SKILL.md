@@ -1,6 +1,6 @@
 ---
 name: mynotes-notas
-description: Create, import, edit and organise notes and notebooks in MyNotes.Science through its MCP server — Markdown with LaTeX math, GFM tables and chemistry SMILES blocks, tags, pinning, moving between notebooks. Use it whenever the user wants to turn something (a class, a paper, a chat answer, a PDF summary, lab results) into a MyNotes note, clean up or restructure their notes, tag or file them, or fix the formatting of formulas or molecules in MyNotes, even if they just say "guárdalo en mis notas" or "pásalo a mi cuaderno".
+description: Create, import, edit and organise notes, template-based reports and notebooks in MyNotes.Science through its MCP server — Markdown with LaTeX math, GFM tables and chemistry SMILES blocks, reports from templates (`laboratorio`, `preinforme`, `guia`, `bitacora`, `blanco`) with identification fields, tags, pinning, moving between notebooks. Use it whenever the user wants to turn something (a class, a paper, a chat answer, a PDF summary, lab results) into a MyNotes note or report, clean up or restructure their notes, tag or file them, or fix the formatting of formulas or molecules in MyNotes, even if they just say "guárdalo en mis notas" or "créame un informe de laboratorio".
 license: MIT
 ---
 
@@ -13,6 +13,8 @@ Requiere el servidor MCP de MyNotes.Science conectado y la app abierta (ver la s
 | Situación | Herramienta | Por qué |
 |---|---|---|
 | Nota nueva que la persona debe revisar | `proponer_borrador` con `tipo: "nota"`, `titulo`, `contenidoMarkdown`, `cuadernoId`, `comentario` | Llega a la bandeja; nada entra sin «Aceptar». Es la opción por defecto. |
+| Informe desde plantilla (laboratorio, preinforme, guía, bitácora o en blanco) | `crear_informe` (`plantilla`, `titulo?`, `cuadernoId?`, `identificacion?`) | Crea la nota de tipo Informe con su estructura e identificación inicial; se encola con la app cerrada (`encolado: true`). |
+| Rellenar o actualizar la identificación de un informe | `editar_identificacion_informe` (`idNota`, `institucion?`, `asignatura?`, `codigo?`, `grupo?`, `numero?`, `tituloPractica?`, `fecha?`, `docente?`, `integrantes?`) | Pide confirmación en la app. |
 | Volcar Markdown con fórmulas, tablas o SMILES, o ampliar una nota existente | `importar_markdown` con `modo: "crear"`, `"anadir"` o `"reemplazar"` (+ `idNotaExistente`) | Respeta los bloques de MyNotes al convertir. |
 | Cambiar el texto de una nota que ya existe | `editar_nota` (`idNota`, `titulo?`, `contenidoMarkdown?`) | Pide confirmación en la app y muestra el cambio. |
 | Reemplazar una nota entera tras revisión | `proponer_borrador` con `tipo: "nota"` e `idNota` | Al aceptar, sustituye el contenido de esa nota. |
@@ -54,4 +56,4 @@ Petición: «Pásame a mis notas de Termodinámica lo que me explicaste de la en
 
 ## English summary
 
-Create notes with `proponer_borrador` (`tipo: "nota"`) by default, or `importar_markdown` for Markdown with LaTeX, GFM tables and ```smiles``` blocks. `editar_nota`, `renombrar_cuaderno` and `borrar_nota` are confirmed in the app. Look up real ids with `listar_cuadernos` and `buscar_notas`, search before creating to avoid duplicates, and remember that `etiquetar_nota` replaces the tag list.
+Create notes with `proponer_borrador` (`tipo: "nota"`) by default, or `importar_markdown` for Markdown with LaTeX, GFM tables and ```smiles``` blocks. Use `crear_informe` (`plantilla`: `laboratorio`, `preinforme`, `guia`, `bitacora` or `blanco`, queued if the app is closed) to create a report from a template, and `editar_identificacion_informe` (confirmed in the app) to fill or update its identification fields. `editar_nota`, `renombrar_cuaderno` and `borrar_nota` are confirmed in the app. Look up real ids with `listar_cuadernos` and `buscar_notas`, search before creating to avoid duplicates, and remember that `etiquetar_nota` replaces the tag list.

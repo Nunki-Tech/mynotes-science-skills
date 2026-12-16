@@ -11,11 +11,13 @@ Argumentos exactos (con `?` los opcionales) y lo que devuelven. Si el cliente mu
 | Herramienta | Argumentos | Devuelve / efecto |
 |---|---|---|
 | `buscar_notas` | `consulta` (1–500), `limite?` (1–50, por defecto 20), `cursor?` | `{ notas: [{ id, titulo, cuadernoId, cuaderno, fragmento, modificada }], siguienteCursor? }`. Búsqueda de texto completo; **no filtra por etiqueta** (no hay filtro de etiquetas todavía: busca por texto y comprueba las etiquetas con `leer_nota`). |
-| `leer_nota` | `idNota` | `{ id, titulo, cuadernoId, cuaderno, etiquetas, modificada, contenidoMarkdown }` |
+| `leer_nota` | `idNota` | `{ id, titulo, cuadernoId, cuaderno, etiquetas, modificada, contenidoMarkdown, informe? }` |
 | `listar_cuadernos` | `cursor?` | `{ cuadernos: [{ id, nombre, notas }], siguienteCursor? }` (cuadernos no archivados; `notas` = número de notas). |
 | `crear_nota` | `titulo`, `contenidoMarkdown`, `cuadernoId?`, `carpeta?` (`"Desde IA"`) | Propone la nota como borrador en la bandeja; solo se crea directamente (deshacible) si la persona marcó «Aceptar siempre» para este asistente. Con la app cerrada, ver «Buzón cifrado». |
+| `crear_informe` | `plantilla` (`laboratorio` \| `preinforme` \| `guia` \| `bitacora` \| `blanco`), `titulo?`, `cuadernoId?`, `identificacion?` (`institucion`, `asignatura`, `codigo`, `grupo`, `numero`, `tituloPractica`, `fecha`, `docente`, `integrantes`) | Crea una nota de tipo Informe desde plantilla y permite rellenar su identificación inicial. Con la app cerrada, ver «Buzón cifrado». |
 | `importar_markdown` | `titulo`, `markdown`, `idNotaExistente?`, `cuadernoId?`, `carpeta?`, `modo?` (`crear` \| `anadir` \| `reemplazar`) | Borrador de nota en la bandeja (`crear`, `reemplazar`); `anadir` amplía una nota existente directamente. Con «Aceptar siempre» se aplica sin bandeja. Con la app cerrada, ver «Buzón cifrado». |
 | `editar_nota` | `idNota`, `titulo?`, `contenidoMarkdown?` | Pide confirmación en la app. |
+| `editar_identificacion_informe` | `idNota`, `institucion?`, `asignatura?`, `codigo?`, `grupo?`, `numero?`, `tituloPractica?`, `fecha?`, `docente?`, `integrantes?` | Rellena o actualiza la identificación de un informe existente tras confirmación en la app. |
 | `borrar_nota` | `idNota` | Pide confirmación; la nota va a la papelera (30 días, deshacible). |
 | `crear_cuaderno` | `nombre`, `padreId?`, `color?` | Directo. |
 | `renombrar_cuaderno` | `cuadernoId`, `nombre` | Pide confirmación. |
@@ -76,15 +78,17 @@ Empieza siempre por `listar_mis_clases` para obtener ids reales y comprobar el r
 
 ## Propuestas (permisos `propuestas:leer` y `propuestas:crear`, funcionan con la app cerrada)
 
-Ideas, quejas y errores que las personas envían al equipo de MyNotes.Science.
+Ideas, errores y quejas en la comunidad de MyNotes.Science. Todas respetan si la función Propuestas está activa en la cuenta.
 
 | Herramienta | Permiso | Argumentos | Devuelve / efecto |
 |---|---|---|---|
-| `listar_propuestas` | `propuestas:leer` | `cursor?` | Las propias y las públicas ya aprobadas, de la más reciente a la más antigua, 20 por página, con `siguienteCursor?`. |
-| `leer_propuesta` | `propuestas:leer` | `id` (UUID de `listar_propuestas`) | Propuesta con sus respuestas públicas (y las privadas si es propia). |
-| `crear_propuesta` | `propuestas:crear` | `categoria` (`idea` \| `queja` \| `error`), `titulo` (3–120), `cuerpo` (1–4000) | Envía la propuesta en nombre de la persona; queda **en moderación**, no se publica hasta que se apruebe. Máximo 5 al día (`LIMITE_EXCEDIDO`). |
+| `listar_propuestas` | `propuestas:leer` | `fase?` (`votacion` \| `aceptada` \| `en_curso` \| `hecha` \| `descartada`), `categoria?` (`idea` \| `queja` \| `error`), `orden?` (`votos` \| `recientes`), `q?`, `cursor?` | Propias e ideas/errores públicos en fases, 20 por página, con `siguienteCursor?`. |
+| `leer_propuesta` | `propuestas:leer` | `id` (UUID de `listar_propuestas`) | Propuesta con su fase, votos, comentarios visibles y respuestas del equipo. |
+| `crear_propuesta` | `propuestas:crear` | `categoria` (`idea` \| `queja` \| `error`), `titulo` (3–120), `cuerpo` (1–4000) | Ideas y errores son públicos desde el envío (fase `votacion`) y muestran el **nombre de perfil**; las quejas son privadas. **Pide confirmación antes de publicar.** Máx. 5 al día (`LIMITE_EXCEDIDO`). |
+| `votar_propuesta` | `propuestas:crear` | `id` (UUID), `voto` (`a_favor` \| `en_contra` \| `ninguno`) | Emite o retira el voto en una propuesta pública. |
+| `comentar_propuesta` | `propuestas:crear` | `id` (UUID), `cuerpo` (1–2000) | Publica un comentario en una propuesta con el **nombre de perfil**. **Pide confirmación antes de publicar.** |
 
-Usa `crear_propuesta` solo si la persona lo pide y tras enseñarle el texto que enviarás.
+Usa `crear_propuesta` y `comentar_propuesta` solo si la persona lo pide y tras enseñarle el texto que se publicará (y advertirle si será público con su nombre de perfil).
 
 ## Estudio ampliado (app abierta)
 
@@ -97,7 +101,9 @@ Usa `crear_propuesta` solo si la persona lo pide y tras enseñarle el texto que 
 | `suspender_tarjeta` | `estudio:editar` | `idTarjeta`, `suspender?` | Directo, deshacible, encolable. |
 | `reiniciar_tarjeta` | `estudio:editar` | `idTarjeta` | Deja la tarjeta como nueva; directo, deshacible, encolable. |
 | `practicar` | `estudio:editar` | `idMazo?`, `idTarjeta?`, `revelar?`, `calificacion?` (1–4) | Una tarjeta por llamada; `calificacion` registra FSRS. No encolable. |
-| `iniciar_pomodoro`, `pausar_pomodoro`, `estado_pomodoro` | `estudio:editar` (`estudio:leer` el estado) | `modo?`, `duracionMinutos?`, `idNota?` / `accion?` / — | Exigen la función apoyo al estudio. |
+| `iniciar_pomodoro` | `estudio:editar` | `modo?` (`pomodoro` \| `personalizado` \| `sin-limite`), `preajuste?` (`25-5` \| `50-10` \| `libre` \| `personalizado`), `duracionMinutos?`, `descansoCortoMinutos?`, `descansoLargoMinutos?`, `ciclosHastaLargo?`, `etiqueta?`, `idNota?` | Inicia el temporizador con ciclo, descansos, tema y nota asociada opcionales. No inicia otro si ya hay uno activo. |
+| `pausar_pomodoro` | `estudio:editar` | `accion?` (`pausar` \| `reanudar` \| `saltar` \| `detener`) | Pausa, reanuda, salta a la siguiente fase de enfoque o descanso, o detiene el temporizador. |
+| `estado_pomodoro` | `estudio:leer` | `incluirHistorial?` | Ciclo, fase, `faseCiclo` (enfoque o descanso), descansos, tema, nota asociada y segundos; con `incluirHistorial: true`, últimas sesiones y piezas del acuario. |
 
 ## Lecturas (permisos `lectura:leer` y `lectura:editar`, app abierta)
 
@@ -122,7 +128,7 @@ Prompt `resumir_lectura` (`idLectura`, `desde`, `hasta`, `texto`).
 | `buscar_molecula` | `notas:leer` | `consulta`, `cursor?` | Por subestructura (SMILES) o por texto. |
 | `insertar_molecula` | `notas:crear` | `idNota`, `smiles`, `nombre?`, `comentario?` | Borrador en la bandeja. No encolable. |
 
-## Búsqueda, grafo y bibliografía (app abierta)
+## Búsqueda, grafo y referencias por cuaderno (app abierta)
 
 Permisos: `buscar`, `leer_grafo` y `leer_bibliografia` con `notas:leer`; `enlazar_notas` y `agregar_referencia` con `notas:editar`.
 
@@ -131,19 +137,19 @@ Permisos: `buscar`, `leer_grafo` y `leer_bibliografia` con `notas:leer`; `enlaza
 | `buscar` | `consulta`, `tipos?`, `cursor?` | Notas, lecturas, mazos (id = nombre) y tests. |
 | `leer_grafo` | `notaId?`, `destinoId?`, `cursor?` | Grafo completo, vecinos de una nota o ruta más corta. |
 | `enlazar_notas` | `origenId`, `destinoId` | Añade `[[Título]]` al final de la nota de origen; directo, deshacible, encolable. |
-| `leer_bibliografia` | `notaId?`, `cursor?` | Referencias, o las citadas en una nota. |
-| `agregar_referencia` | `doi?`, `bibtex?`, `isbn?` + `titulo?`, `notaId?` | Añade la referencia y opcionalmente la cita con `[@clave]`; encolable. |
+| `leer_bibliografia` | `cuadernoId?`, `notaId?`, `cursor?` | Referencias de un cuaderno (`cuadernoId` o el de `notaId`), o solo las citadas en `notaId`. |
+| `agregar_referencia` | `doi?`, `bibtex?`, `isbn?` + `titulo?`, `cuadernoId?`, `notaId?` | Añade la referencia al cuaderno (`cuadernoId` o el de `notaId`) y opcionalmente la cita con `[@clave]`; encolable. |
 
-## Python y Lean (app abierta)
+## Python y Lean (notas de tipo `python`, app abierta)
 
 | Herramienta | Permiso | Argumentos | Devuelve / efecto |
 |---|---|---|---|
-| `listar_cuadernos_python` | `notas:leer` | `limite?`, `cursor?` | Cuadernos con título, celdas y fecha. Función Cuaderno Python. |
-| `leer_cuaderno_python` | `notas:leer` | `idCuaderno`, `incluirSalidas?`, `cursor?` | Celdas con salidas en texto. |
+| `listar_cuadernos_python` | `notas:leer` | `limite?`, `cursor?` | Notas de tipo `python` con título, número de celdas y fecha. |
+| `leer_cuaderno_python` | `notas:leer` | `idCuaderno`, `incluirSalidas?`, `cursor?` | Celdas (Python, Lean y Markdown) de una nota `python` con salidas en texto. |
 | `ejecutar_celda` | `python:ejecutar` | `idCuaderno?`, `idCelda?`, `codigo?`, `idEjecucion?`, `esperaSegundos?` (1–10) | Confirmación en la app la primera vez; si no termina: `estado: "en_curso"` + `idEjecucion`. |
-| `proponer_cuaderno_python` | `notas:crear` | `titulo`, `celdas`, `comentario?` | Borrador; encolable. |
-| `comprobar_lean` | `calculo:usar` | `fuente?`, `idDemostracion?`, `idEjecucion?`, `esperaSegundos?` | Compila o no, con diagnósticos; patrón `en_curso`. Función Demostraciones. |
-| `proponer_demostracion` | `notas:crear` | `titulo`, `bloques`, `comentario?` | Borrador; encolable. |
+| `proponer_cuaderno_python` | `notas:crear` | `titulo`, `celdas`, `comentario?` | Propone una nota de tipo `python` como borrador; encolable. |
+| `comprobar_lean` | `calculo:usar` | `fuente?`, `idDemostracion?`, `idEjecucion?`, `esperaSegundos?` | Comprueba texto Lean o celdas Lean de una nota `python` (`idDemostracion`); patrón `en_curso`. |
+| `proponer_demostracion` | `notas:crear` | `titulo`, `bloques`, `comentario?` | Propone una nota Python con bloques Lean como borrador; encolable. |
 
 ## Tinta y diagramas (app abierta)
 
@@ -185,12 +191,12 @@ Permisos: `buscar`, `leer_grafo` y `leer_bibliografia` con `notas:leer`; `enlaza
 
 ## Buzón cifrado (app cerrada, escrituras)
 
-Si la app no está abierta, las escrituras encolables (`proponer_borrador`, `crear_nota`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas` y `agregar_referencia`) **no fallan**: el servidor cifra la petición extremo a extremo con la clave pública de la cuenta (ECDH P-256 + HKDF-SHA-256 + AES-256-GCM) y la deja en un buzón que solo la app de la persona puede descifrar. La respuesta trae `structuredContent` con `{ encolado: true, id, expira, mensaje }`. **Todavía no ha cambiado nada en la biblioteca.**
+Si la app no está abierta, las escrituras encolables (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas` y `agregar_referencia`) **no fallan**: el servidor cifra la petición extremo a extremo con la clave pública de la cuenta (ECDH P-256 + HKDF-SHA-256 + AES-256-GCM) y la deja en un buzón que solo la app de la persona puede descifrar. La respuesta trae `structuredContent` con `{ encolado: true, id, expira, mensaje }`. **Todavía no ha cambiado nada en la biblioteca.**
 
 - Al abrir MyNotes con sesión, la app descarga el buzón: los borradores y notas pasan a la bandeja para que la persona los acepte; los cambios pequeños (etiquetas, fijar, crear cuaderno) se aplican con aviso y «Deshacer».
 - **Caducidad y límites:** lo no recogido caduca a los 30 días (`expira`); hasta 200 pendientes por cuenta y 256 KB por petición. Pasado el límite, `LIMITE_EXCEDIDO` o `VALIDACION_INVALIDA`.
 - Si el cliente admite confirmaciones, el servidor puede preguntar primero si la persona quiere dejarlo en el buzón; si responde que no llega `CONFIRMACION_RECHAZADA`.
-- No se encolan las lecturas ni lo que exige confirmación (`editar_nota`, `borrar_nota`, `mover_nota`, `renombrar_cuaderno`, `editar_tarjetas`, `ejecutar_celda`, `invitar_alumnos`) ni `practicar`, `insertar_formula`, `insertar_molecula` y `convertir_tinta`: siguen respondiendo `APP_NO_CONECTADA`.
+- No se encolan las lecturas ni lo que exige confirmación (`editar_nota`, `editar_identificacion_informe`, `borrar_nota`, `mover_nota`, `renombrar_cuaderno`, `editar_tarjetas`, `ejecutar_celda`, `invitar_alumnos`) ni `practicar`, `insertar_formula`, `insertar_molecula` y `convertir_tinta`: siguen respondiendo `APP_NO_CONECTADA`.
 
 **Qué decir:** no afirmes que la nota «ya existe» ni «se ha creado». Di algo como: «Lo he dejado cifrado en tu buzón; llegará como borrador a tu bandeja cuando abras MyNotes.Science y podrás aceptarlo o descartarlo. Caduca en 30 días si no lo abres». Menciona la fecha de `expira` si la necesitas. Si `mensaje` viene en la respuesta, puedes apoyarte en él, sin contradecirlo.
 
