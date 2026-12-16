@@ -86,7 +86,7 @@ Ideas, errores y quejas en la comunidad de MyNotes.Science. Todas respetan si la
 | `leer_propuesta` | `propuestas:leer` | `id` (UUID de `listar_propuestas`) | Propuesta con su fase, votos, comentarios visibles y respuestas del equipo. |
 | `crear_propuesta` | `propuestas:crear` | `categoria` (`idea` \| `queja` \| `error`), `titulo` (3–120), `cuerpo` (1–4000) | Ideas y errores son públicos desde el envío (fase `votacion`) y muestran el **nombre de perfil**; las quejas son privadas. **Pide confirmación antes de publicar.** Máx. 5 al día (`LIMITE_EXCEDIDO`). |
 | `votar_propuesta` | `propuestas:crear` | `id` (UUID), `voto` (`a_favor` \| `en_contra` \| `ninguno`) | Emite o retira el voto en una propuesta pública. |
-| `comentar_propuesta` | `propuestas:crear` | `id` (UUID), `cuerpo` (1–2000) | Publica un comentario en una propuesta con el **nombre de perfil**. **Pide confirmación antes de publicar.** |
+| `comentar_propuesta` | `propuestas:crear` | `id` (UUID), `cuerpo` (1–1000) | Publica un comentario en una propuesta con el **nombre de perfil**. **Pide confirmación antes de publicar.** |
 
 Usa `crear_propuesta` y `comentar_propuesta` solo si la persona lo pide y tras enseñarle el texto que se publicará (y advertirle si será público con su nombre de perfil).
 
