@@ -217,7 +217,7 @@ Todo lo que gasta puntos o monedas lo confirma la persona en la app. Consulta an
 
 ## Confirmaciones y plazos
 
-Cuando la app pregunta a la persona, la llamada puede tardar hasta unos 50 segundos. Si vence, llega `EDGE_TIMEOUT` y **no se ha ejecutado nada**: avisa y vuelve a pedirlo solo si la persona quiere. No lances la misma compra o el mismo borrado en paralelo.
+Cuando la app pregunta a la persona, la llamada puede tardar hasta unos 50 segundos. Si vence, llega `EDGE_TIMEOUT` y **no se ha ejecutado nada** (salvo `editar_rutina`, que pudo llegar a Google: compruébalo con `listar_rutinas`): avisa y vuelve a pedirlo solo si la persona quiere. No lances la misma compra o el mismo borrado en paralelo.
 
 ## Errores de estas herramientas
 
