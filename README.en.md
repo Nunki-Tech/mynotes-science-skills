@@ -24,7 +24,7 @@ The skills are written in Spanish, with an English summary at the end of each `S
 
 ## Server tools
 
-There are 77 tools and 12 prompts; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
+There are 101 tools and 12 prompts; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
 
 | Area | Tools |
 |---|---|
@@ -39,6 +39,10 @@ There are 77 tools and 12 prompts; exact arguments are in [`references/herramien
 | Teacher classroom | `listar_miembros`, `proponer_tarea`, `leer_entrega`, `proponer_correccion`, `invitar_alumnos` |
 | Student classroom and Google | `listar_mis_clases`, `leer_pendientes_clase`, `resumen_entregas_clase`, `listar_eventos`, `crear_evento`, `listar_cursos_classroom`, `listar_trabajos_classroom` |
 | Proposals and account | `listar_propuestas`, `leer_propuesta`, `crear_propuesta`, `votar_propuesta`, `comentar_propuesta`, `mi_cuenta`, `mis_creditos` |
+| Points, stickers, clothing and seasons | `ver_puntos`, `conseguir_objeto`, `ver_temporada`, `ajustar_temporada`, `ver_pegatinas`, `conseguir_pegatina`, `ver_ropa`, `conseguir_ropa`, `vestir_axi` |
+| Science plates and reactions | `calcular_lamina`, `insertar_lamina` |
+| Routines, housekeeping and app | `listar_rutinas`, `buscar_huecos`, `editar_rutina`, `describir_cuaderno`, `crear_etiqueta`, `listar_enlaces_rotos`, `arreglar_enlace`, `ver_tareas_en_marcha`, `cancelar_tarea`, `abrir_modulo` |
+| Community and recordings | `buscar_comunidad`, `leer_publicacion_comunidad`, `leer_transcripcion_grabacion` |
 
 **Encrypted mailbox.** If your app is closed, the 16 queueable writes (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas` and `agregar_referencia`) do not fail: the content is end-to-end encrypted and waits in a mailbox that only your app can open. The assistant receives `encolado: true` and should tell you it will arrive in your app (drafts in the inbox) when you open MyNotes.Science; if you never open it, it expires after 30 days. Reads, `practicar`, `ejecutar_celda`, `invitar_alumnos` and anything that needs confirmation still require the open app.
 

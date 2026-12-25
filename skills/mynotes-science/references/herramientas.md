@@ -97,7 +97,7 @@ Usa `crear_propuesta` y `comentar_propuesta` solo si la persona lo pide y tras e
 | `listar_mazos` | `estudio:leer` | `limite?`, `cursor?` | Mazos con total, pendientes hoy y nuevas; el id es el nombre. |
 | `listar_tests` | `estudio:leer` | `limite?`, `cursor?` | Tests con modo, nº de preguntas e intentos. |
 | `repasos_pendientes` | `estudio:leer` | `idMazo?`, `cursor?` | Cola de hoy por mazo y tiempo estimado; sin texto de tarjetas. |
-| `estadisticas_estudio` | `estudio:leer` | `dias?` | Estados, retención real y objetivo, racha, carga a 14 días, temas flojos. |
+| `estadisticas_estudio` | `estudio:leer` | `dias?`, `periodo?` | Estados, retención real y objetivo, racha, carga a 14 días, temas flojos. |
 | `suspender_tarjeta` | `estudio:editar` | `idTarjeta`, `suspender?` | Directo, deshacible, encolable. |
 | `reiniciar_tarjeta` | `estudio:editar` | `idTarjeta` | Deja la tarjeta como nueva; directo, deshacible, encolable. |
 | `practicar` | `estudio:editar` | `idMazo?`, `idTarjeta?`, `revelar?`, `calificacion?` (1–4) | Una tarjeta por llamada; `calificacion` registra FSRS. No encolable. |
@@ -168,6 +168,56 @@ Permisos: `buscar`, `leer_grafo` y `leer_bibliografia` con `notas:leer`; `enlaza
 | `leer_entrega` | `aula:calificar` | `claseId`, `salaId?`, `limite?`, `cursor?` | Copias con estado, fechas y calificación; sin el trabajo. |
 | `proponer_correccion` | `aula:calificar` | `claseId`, `salaId`, `comentario`, `nota?` o `puntosPorCriterio?` | Borrador; la nota se publica en la app. |
 | `invitar_alumnos` | `aula:gestionar` | `claseId`, `correos` (máx. 50) | Confirmación en la app antes de enviar. |
+
+## Puntos, álbum, ropa y temporada (app abierta)
+
+Todo lo que gasta puntos o monedas lo confirma la persona en la app. Consulta antes (`ver_*`) para usar ids, precios y saldos reales.
+
+| Herramienta | Permiso | Argumentos | Efecto |
+|---|---|---|---|
+| `ver_puntos` | `cuenta:leer` | — | Puntos ganados, gastados y disponibles, y objetos de la estantería con precio. |
+| `conseguir_objeto` | `estudio:editar` | `id` (de `ver_puntos` o el premio de `ver_temporada`) | Gasta puntos o monedas de la temporada en curso; si ya estaba no cobra. |
+| `ver_temporada` | `cuenta:leer` | — | Temporadas en curso y próximas, misiones de hoy y premio. No incluye cumpleaños ni celebraciones a elección (datos personales). |
+| `ajustar_temporada` | `estudio:editar` | `nivel?` (`completa` \| `discreta` \| `ninguna`), `quitarEdicionActual?` | Indica al menos uno; la persona confirma. |
+| `ver_pegatinas` | `cuenta:leer` | — | Álbum por secciones, precios y premios por recoger. |
+| `conseguir_pegatina` | `estudio:editar` | exactamente uno de `id`, `sobre: true` o `premioSeccion` | Compra una pegatina o un sobre, o recoge el premio de una sección completa. |
+| `ver_ropa` | `cuenta:leer` | — | Prendas de Axi: cuáles hay, cuáles lleva y cómo se consiguen. |
+| `conseguir_ropa` | `estudio:editar` | `id` (de `ver_ropa`) | Compra una prenda; se puede deshacer durante 2 minutos. |
+| `vestir_axi` | `estudio:editar` | `poner?`, `quitar?` | Pone o quita prendas que ya se tienen; deshacible. |
+
+## Láminas y reacciones (app abierta)
+
+| Herramienta | Permiso | Argumentos | Efecto |
+|---|---|---|---|
+| `calcular_lamina` | `calculo:usar` | `lamina` (p. ej. `pendulo`, `gas`, `lente`, `reaccion`, `titula`), `valores?` | Lecturas de la lámina o reacción balanceada con masas y calor; no comprueba que la reacción ocurra. |
+| `insertar_lamina` | `notas:crear` | `idNota`, `lamina`, `valores?`, `comentario?` | Borrador en la bandeja. |
+
+## Rutinas, orden y app (app abierta)
+
+| Herramienta | Permiso | Argumentos | Efecto |
+|---|---|---|---|
+| `listar_rutinas` | `estudio:leer` | — | Rutinas de estudio. Si Google no responde a tiempo, muestra la copia del dispositivo (`actualizadas: false`). |
+| `buscar_huecos` | `estudio:leer` | `fecha?`, `periodo?` (`dia` \| `semana`), `minimoMin?` | Ratos libres entre las 8:00 y las 20:00; `googleConsultado: false` indica que no se miró Google. |
+| `editar_rutina` | `estudio:editar` | `accion` (`crear` \| `cambiar` \| `borrar`), `id?`, `titulo?`, `fecha?`, `hora?`, `duracionMin?`, `avisoMin?`, `dias?` (0 domingo a 6 sábado), `veces?` | La persona confirma; necesita Google Calendar. Pausar no está disponible. |
+| `describir_cuaderno` | `notas:editar` | `cuadernoId`, `texto` (máx. 400) | Reemplaza la descripción de la portada; deshacible. |
+| `crear_etiqueta` | `notas:editar` | `nombre` («/» anida) | Crea una etiqueta suelta; deshacible. |
+| `listar_enlaces_rotos` | `notas:leer` | `limite?`, `cursor?` | Enlaces a notas que no existen. |
+| `arreglar_enlace` | `notas:editar` | `titulo`, `accion` (`enlazar` \| `crear` \| `quitar`), `idNota?` | Cambiar y quitar piden confirmación; deshacible. |
+| `ver_tareas_en_marcha` | `cuenta:leer` | — | Tareas del centro «En marcha» y cuáles se pueden cancelar. |
+| `cancelar_tarea` | `estudio:editar` | `id` | La persona confirma. |
+| `abrir_modulo` | `cuenta:leer` | `modulo` (lista cerrada) | Lleva la app abierta a un módulo; no abre direcciones. |
+
+## Comunidad y grabaciones
+
+| Herramienta | Permiso | Argumentos | Efecto |
+|---|---|---|---|
+| `buscar_comunidad` | `comunidad:leer` | `texto?`, `materia?`, `nivel?`, `tipo?`, `orden?`, `limit?`, `offset?` | Publicaciones compartidas; solo lectura. |
+| `leer_publicacion_comunidad` | `comunidad:leer` | `id` | Detalle de una publicación. |
+| `leer_transcripcion_grabacion` | `notas:leer` | `grabacionId` | Transcripción guardada, con marcas de tiempo (app abierta). |
+
+## Confirmaciones y plazos
+
+Cuando la app pregunta a la persona, la llamada puede tardar hasta unos 50 segundos. Si vence, llega `EDGE_TIMEOUT` y **no se ha ejecutado nada**: avisa y vuelve a pedirlo solo si la persona quiere. No lances la misma compra o el mismo borrado en paralelo.
 
 ## Errores de estas herramientas
 
