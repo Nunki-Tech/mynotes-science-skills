@@ -185,6 +185,26 @@ Todo lo que gasta puntos o monedas lo confirma la persona en la app. Consulta an
 | `conseguir_ropa` | `estudio:editar` | `id` (de `ver_ropa`) | Compra una prenda; se puede deshacer durante 2 minutos. |
 | `vestir_axi` | `estudio:editar` | `poner?`, `quitar?` | Pone o quita prendas que ya se tienen; deshacible. |
 
+## Pegatinas sobre la hoja de una nota
+
+Solo en notas de documento y con pegatinas que la persona ya tiene (`ver_pegatinas`). No desplazan el texto y cada cambio se puede deshacer. `x` es el centro como fracción del ancho de la hoja (0–1); `y`, el centro en px de hoja desde el borde superior del bloque; `tamano`, el lado en px (32–384; 96 al ponerla); `giro`, en grados.
+
+| Herramienta | Permiso | Argumentos | Devuelve / efecto |
+|---|---|---|---|
+| `poner_pegatina_nota` | `notas:editar` | `idNota`, `pegatina`, `bloqueId?` (por defecto, el primero), `x?`, `y?`, `tamano?`, `giro?` | `{ idPegatina, bloqueId }`. Encolable: con la app cerrada, ver «Buzón cifrado». |
+| `mover_pegatina_nota` | `notas:editar` | `idNota`, `idPegatina`, `bloqueId?`, `x?`, `y?`, `tamano?`, `giro?` | `{ idPegatina, bloqueId }`; lo omitido no cambia. Requiere la app abierta. |
+| `quitar_pegatina_nota` | `notas:editar` | `idNota`, `idPegatina` | `{ idPegatina, quitada }`; la pegatina sigue en el álbum. Requiere la app abierta. |
+
+## Encargos a los computadores de la persona (app abierta)
+
+El trabajo lo hace un computador de la cuenta con «Aceptar encargos de mis dispositivos» activado; si está cerrado, empieza al abrirlo. No usa la nube de IA ni gasta créditos. El resultado se revisa en la app antes de guardarse: **no digas que ya está hecho**.
+
+| Herramienta | Permiso | Argumentos | Devuelve / efecto |
+|---|---|---|---|
+| `ver_encargos_computador` | `notas:leer` | — | `{ computadores: [{ nombre, enLinea, acepta, modelo, esteEquipo }], encargos: [{ origenId, tipo, titulo?, estado, pausado, computador, porcentaje?, error? }] }`. `porcentaje` solo aparece si el computador lo envió. |
+| `pedir_encargo_computador` | `notas:editar` | `tipo` (`transcribir` \| `tarjetas` \| `test` \| `resumen` \| `leer-pdf` \| `formulas`), `origenId`, `computador?` (nombre), `idioma?` (`es` \| `en`) | `{ origenId, tipo, computador, estado, enLinea }`. `origenId` es la grabación (`transcribir`), la nota (`tarjetas`, `test`, `resumen`) o la huella SHA-256 del PDF guardado en la app (`leer-pdf`, `formulas`). Si hay varios computadores y no se indica cuál, puede pedir que lo elijas. |
+| `cancelar_encargo_computador` | `notas:editar` | `origenId` | `{ origenId, estado }`. No borra el origen. |
+
 ## Láminas y reacciones (app abierta)
 
 | Herramienta | Permiso | Argumentos | Efecto |

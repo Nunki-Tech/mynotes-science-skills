@@ -38,12 +38,14 @@ Son 112 herramientas y 12 prompts; los argumentos exactos están en [`references
 | Aula del docente | `listar_miembros`, `proponer_tarea`, `leer_entrega`, `proponer_correccion`, `invitar_alumnos` |
 | Aula del estudiante y Google | `listar_mis_clases`, `leer_pendientes_clase`, `resumen_entregas_clase`, `listar_eventos`, `crear_evento`, `listar_cursos_classroom`, `listar_trabajos_classroom` |
 | Propuestas y cuenta | `listar_propuestas`, `leer_propuesta`, `crear_propuesta`, `votar_propuesta`, `comentar_propuesta`, `mi_cuenta`, `mis_creditos` |
+| Pegatinas sobre una nota | `poner_pegatina_nota`, `mover_pegatina_nota`, `quitar_pegatina_nota` |
+| Encargos a sus computadores | `ver_encargos_computador`, `pedir_encargo_computador`, `cancelar_encargo_computador` |
 | Puntos, álbum, ropa y temporada | `ver_puntos`, `conseguir_objeto`, `ver_temporada`, `ajustar_temporada`, `ver_pegatinas`, `conseguir_pegatina`, `ver_ropa`, `conseguir_ropa`, `vestir_axi` |
 | Láminas y reacciones | `calcular_lamina`, `insertar_lamina` |
 | Rutinas, orden y app | `listar_rutinas`, `buscar_huecos`, `editar_rutina`, `describir_cuaderno`, `crear_etiqueta`, `listar_enlaces_rotos`, `arreglar_enlace`, `ver_tareas_en_marcha`, `cancelar_tarea`, `abrir_modulo` |
 | Comunidad y grabaciones | `buscar_comunidad`, `leer_publicacion_comunidad`, `leer_transcripcion_grabacion` |
 
-**Buzón cifrado.** Si tu app está cerrada, las 18 escrituras encolables (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas`, `agregar_referencia`, `crear_comentario` y `responder_comentario`) no fallan: el contenido se cifra de extremo a extremo y espera en un buzón que solo tu app puede abrir. El asistente recibe `encolado: true` y debe decirte que llegará a tu app (los borradores, a la bandeja) cuando abras MyNotes.Science; si no lo abres, caduca a los 30 días. Las lecturas, `practicar`, `ejecutar_celda`, `invitar_alumnos` y lo que pide confirmación siguen necesitando la app abierta.
+**Buzón cifrado.** Si tu app está cerrada, las 19 escrituras encolables (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas`, `agregar_referencia`, `crear_comentario`, `responder_comentario` y `poner_pegatina_nota`) no fallan: el contenido se cifra de extremo a extremo y espera en un buzón que solo tu app puede abrir. El asistente recibe `encolado: true` y debe decirte que llegará a tu app (los borradores, a la bandeja) cuando abras MyNotes.Science; si no lo abres, caduca a los 30 días. Las lecturas, `mover_pegatina_nota`, `quitar_pegatina_nota`, los encargos al computador, `practicar`, `ejecutar_celda`, `invitar_alumnos` y lo que pide confirmación siguen necesitando la app abierta.
 
 ## 1. Conectar el servidor MCP
 
