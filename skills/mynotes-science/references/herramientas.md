@@ -218,7 +218,7 @@ El trabajo lo hace un computador de la cuenta con «Aceptar encargos de mis disp
 |---|---|---|---|
 | `listar_rutinas` | `estudio:leer` | — | Rutinas de estudio. Si Google no responde a tiempo, muestra la copia del dispositivo (`actualizadas: false`). |
 | `buscar_huecos` | `estudio:leer` | `fecha?`, `periodo?` (`dia` \| `semana`), `minimoMin?` | Ratos libres entre las 8:00 y las 20:00; `googleConsultado: false` indica que no se miró Google. |
-| `editar_rutina` | `estudio:editar` | `accion` (`crear` \| `cambiar` \| `borrar`), `id?`, `titulo?`, `fecha?`, `hora?`, `duracionMin?`, `avisoMin?`, `dias?` (0 domingo a 6 sábado), `veces?` | La persona confirma; necesita Google Calendar. Pausar no está disponible. |
+| `editar_rutina` | `estudio:editar` | `accion` (`crear` \| `cambiar` \| `pausar` \| `reanudar` \| `borrar`), `id?`, `titulo?`, `fecha?`, `hora?`, `duracionMin?`, `avisoMin?`, `dias?` (0 domingo a 6 sábado), `veces?` | La persona confirma; necesita Google Calendar. `pausar` y `reanudar` solo llevan `id`: en pausa no avisa (tampoco Google) ni ocupa huecos; `listar_rutinas` lo indica en `pausada`. |
 | `describir_cuaderno` | `notas:editar` | `cuadernoId`, `texto` (máx. 400) | Reemplaza la descripción de la portada; deshacible. |
 | `crear_etiqueta` | `notas:editar` | `nombre` («/» anida) | Crea una etiqueta suelta; deshacible. |
 | `listar_enlaces_rotos` | `notas:leer` | `limite?`, `cursor?` | Enlaces a notas que no existen. |
