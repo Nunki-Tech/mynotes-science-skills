@@ -24,7 +24,7 @@ The skills are written in Spanish, with an English summary at the end of each `S
 
 ## Server tools
 
-There are 101 tools and 12 prompts; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
+There are 106 tools and 12 prompts; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
 
 | Area | Tools |
 |---|---|
@@ -32,6 +32,7 @@ There are 101 tools and 12 prompts; exact arguments are in [`references/herramie
 | Drafts and study | `proponer_borrador`, `crear_tarjetas`, `editar_tarjetas`, `leer_mazo`, `leer_test`, `leer_banco_preguntas`, `leer_resultados_estudio`, `listar_mazos`, `listar_tests`, `repasos_pendientes`, `estadisticas_estudio`, `practicar`, `suspender_tarjeta`, `reiniciar_tarjeta` |
 | Pomodoro and Today | `iniciar_pomodoro`, `pausar_pomodoro`, `estado_pomodoro`, `leer_hoy` |
 | Calculation and chemistry | `calcular`, `graficar`, `buscar_formula`, `insertar_formula`, `describir_molecula`, `buscar_molecula`, `insertar_molecula` |
+| Comments | `leer_comentarios`, `crear_comentario`, `responder_comentario`, `resolver_comentario`, `borrar_comentario` |
 | Readings | `listar_lecturas`, `leer_lectura`, `leer_marcas`, `crear_marca` |
 | Search, graph and references | `buscar`, `leer_grafo`, `enlazar_notas`, `leer_bibliografia`, `agregar_referencia` |
 | Python and Lean | `listar_cuadernos_python`, `leer_cuaderno_python`, `ejecutar_celda`, `proponer_cuaderno_python`, `comprobar_lean`, `proponer_demostracion` |
@@ -44,7 +45,7 @@ There are 101 tools and 12 prompts; exact arguments are in [`references/herramie
 | Routines, housekeeping and app | `listar_rutinas`, `buscar_huecos`, `editar_rutina`, `describir_cuaderno`, `crear_etiqueta`, `listar_enlaces_rotos`, `arreglar_enlace`, `ver_tareas_en_marcha`, `cancelar_tarea`, `abrir_modulo` |
 | Community and recordings | `buscar_comunidad`, `leer_publicacion_comunidad`, `leer_transcripcion_grabacion` |
 
-**Encrypted mailbox.** If your app is closed, the 16 queueable writes (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas` and `agregar_referencia`) do not fail: the content is end-to-end encrypted and waits in a mailbox that only your app can open. The assistant receives `encolado: true` and should tell you it will arrive in your app (drafts in the inbox) when you open MyNotes.Science; if you never open it, it expires after 30 days. Reads, `practicar`, `ejecutar_celda`, `invitar_alumnos` and anything that needs confirmation still require the open app.
+**Encrypted mailbox.** If your app is closed, the 18 queueable writes (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas`, `agregar_referencia`, `crear_comentario` and `responder_comentario`) do not fail: the content is end-to-end encrypted and waits in a mailbox that only your app can open. The assistant receives `encolado: true` and should tell you it will arrive in your app (drafts in the inbox) when you open MyNotes.Science; if you never open it, it expires after 30 days. Reads, `practicar`, `ejecutar_celda`, `invitar_alumnos` and anything that needs confirmation still require the open app.
 
 ## 1. Connect the MCP server
 

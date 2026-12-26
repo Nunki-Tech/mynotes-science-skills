@@ -112,7 +112,7 @@ Usa `crear_propuesta` y `comentar_propuesta` solo si la persona lo pide y tras e
 | `listar_lecturas` | `limite?`, `cursor?` | PDF y EPUB con `idLectura`, título y formato. |
 | `leer_lectura` | `idLectura`, `desde?`, `hasta?`, `cursor?` | Texto por página (PDF) o capítulo (EPUB) desde 1; máx. 10 unidades y ~100 000 caracteres. |
 | `leer_marcas` | `idLectura?`, `tipo?`, `limite?`, `cursor?` | Resaltados, subrayados, marcadores y notas. |
-| `crear_marca` (`lectura:editar`) | `idLectura`, `numero`, `cita?`, `tipo?`, `color?`, `comentario?` | Directo, deshacible, encolable. La cita se copia del texto leído. |
+| `crear_marca` (`lectura:editar`) | `idLectura`, `numero`, `cita?`, `tipo?`, `color?`, `comentario?`, `trazo?` (`circulo`, `subrayado`, `resaltado`, `corchetes`, `tachado`, `flecha`) | Directo, deshacible, encolable. La cita se copia del texto leído. |
 
 Prompt `resumir_lectura` (`idLectura`, `desde`, `hasta`, `texto`).
 
@@ -130,7 +130,7 @@ Prompt `resumir_lectura` (`idLectura`, `desde`, `hasta`, `texto`).
 
 ## Búsqueda, grafo y referencias por cuaderno (app abierta)
 
-Permisos: `buscar`, `leer_grafo` y `leer_bibliografia` con `notas:leer`; `enlazar_notas` y `agregar_referencia` con `notas:editar`.
+Permisos: `buscar`, `leer_grafo` y `leer_bibliografia` con `notas:leer`; `enlazar_notas`, `agregar_referencia`, `crear_comentario` y `responder_comentario` con `notas:editar`.
 
 | Herramienta | Argumentos | Devuelve / efecto |
 |---|---|---|
@@ -239,9 +239,19 @@ Cuando la app pregunta a la persona, la llamada puede tardar hasta unos 50 segun
 
 **Cuota diaria.** Cada llamada a cualquier herramienta consume una de la cuota MCP del día (Gratis 200, Pro 2000, Institución 10 000; se reinicia a medianoche UTC). Agrupa el trabajo: busca una vez y lee solo lo necesario.
 
+## Comentarios de notas
+
+| Herramienta (permiso) | Argumentos | Notas |
+| --- | --- | --- |
+| `leer_comentarios` (`notas:leer`) | `idNota`, `incluirResueltos?`, `limite?` (hasta 50), `cursor?` | Exige además el permiso de lectura de comentarios del cuaderno. No devuelve nombres. |
+| `crear_comentario` (`notas:editar`) | `idNota`, `idBloque`, `texto` (hasta 5000), `cita?` (hasta 500) | Encolable. Queda marcado como de un asistente. |
+| `responder_comentario` (`notas:editar`) | `idNota`, `idComentario`, `texto` | Encolable. |
+| `resolver_comentario` (`notas:editar`) | `idNota`, `idComentario` | Confirmación en la app. |
+| `borrar_comentario` (`notas:editar`) | `idNota`, `idComentario`, `idRespuesta?` | Confirmación en la app. |
+
 ## Buzón cifrado (app cerrada, escrituras)
 
-Si la app no está abierta, las escrituras encolables (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas` y `agregar_referencia`) **no fallan**: el servidor cifra la petición extremo a extremo con la clave pública de la cuenta (ECDH P-256 + HKDF-SHA-256 + AES-256-GCM) y la deja en un buzón que solo la app de la persona puede descifrar. La respuesta trae `structuredContent` con `{ encolado: true, id, expira, mensaje }`. **Todavía no ha cambiado nada en la biblioteca.**
+Si la app no está abierta, las escrituras encolables (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas`, `agregar_referencia`, `crear_comentario` y `responder_comentario`) **no fallan**: el servidor cifra la petición extremo a extremo con la clave pública de la cuenta (ECDH P-256 + HKDF-SHA-256 + AES-256-GCM) y la deja en un buzón que solo la app de la persona puede descifrar. La respuesta trae `structuredContent` con `{ encolado: true, id, expira, mensaje }`. **Todavía no ha cambiado nada en la biblioteca.**
 
 - Al abrir MyNotes con sesión, la app descarga el buzón: los borradores y notas pasan a la bandeja para que la persona los acepte; los cambios pequeños (etiquetas, fijar, crear cuaderno) se aplican con aviso y «Deshacer».
 - **Caducidad y límites:** lo no recogido caduca a los 30 días (`expira`); hasta 200 pendientes por cuenta y 256 KB por petición. Pasado el límite, `LIMITE_EXCEDIDO` o `VALIDACION_INVALIDA`.

@@ -22,7 +22,7 @@ Skills ([Agent Skills](https://agentskills.io)) para que un asistente (Claude, C
 
 ## Herramientas del servidor
 
-Son 101 herramientas y 12 prompts; los argumentos exactos están en [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md).
+Son 106 herramientas y 12 prompts; los argumentos exactos están en [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md).
 
 | Área | Herramientas |
 |---|---|
@@ -30,6 +30,7 @@ Son 101 herramientas y 12 prompts; los argumentos exactos están en [`references
 | Borradores y estudio | `proponer_borrador`, `crear_tarjetas`, `editar_tarjetas`, `leer_mazo`, `leer_test`, `leer_banco_preguntas`, `leer_resultados_estudio`, `listar_mazos`, `listar_tests`, `repasos_pendientes`, `estadisticas_estudio`, `practicar`, `suspender_tarjeta`, `reiniciar_tarjeta` |
 | Pomodoro y Hoy | `iniciar_pomodoro`, `pausar_pomodoro`, `estado_pomodoro`, `leer_hoy` |
 | Cálculo y química | `calcular`, `graficar`, `buscar_formula`, `insertar_formula`, `describir_molecula`, `buscar_molecula`, `insertar_molecula` |
+| Comentarios | `leer_comentarios`, `crear_comentario`, `responder_comentario`, `resolver_comentario`, `borrar_comentario` |
 | Lecturas | `listar_lecturas`, `leer_lectura`, `leer_marcas`, `crear_marca` |
 | Búsqueda, grafo y referencias | `buscar`, `leer_grafo`, `enlazar_notas`, `leer_bibliografia`, `agregar_referencia` |
 | Python y Lean | `listar_cuadernos_python`, `leer_cuaderno_python`, `ejecutar_celda`, `proponer_cuaderno_python`, `comprobar_lean`, `proponer_demostracion` |
@@ -42,7 +43,7 @@ Son 101 herramientas y 12 prompts; los argumentos exactos están en [`references
 | Rutinas, orden y app | `listar_rutinas`, `buscar_huecos`, `editar_rutina`, `describir_cuaderno`, `crear_etiqueta`, `listar_enlaces_rotos`, `arreglar_enlace`, `ver_tareas_en_marcha`, `cancelar_tarea`, `abrir_modulo` |
 | Comunidad y grabaciones | `buscar_comunidad`, `leer_publicacion_comunidad`, `leer_transcripcion_grabacion` |
 
-**Buzón cifrado.** Si tu app está cerrada, las 16 escrituras encolables (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas` y `agregar_referencia`) no fallan: el contenido se cifra de extremo a extremo y espera en un buzón que solo tu app puede abrir. El asistente recibe `encolado: true` y debe decirte que llegará a tu app (los borradores, a la bandeja) cuando abras MyNotes.Science; si no lo abres, caduca a los 30 días. Las lecturas, `practicar`, `ejecutar_celda`, `invitar_alumnos` y lo que pide confirmación siguen necesitando la app abierta.
+**Buzón cifrado.** Si tu app está cerrada, las 18 escrituras encolables (`proponer_borrador`, `crear_nota`, `crear_informe`, `importar_markdown`, `etiquetar_nota`, `fijar_nota`, `crear_cuaderno`, `suspender_tarjeta`, `reiniciar_tarjeta`, `crear_marca`, `proponer_cuaderno_python`, `proponer_demostracion`, `crear_diagrama`, `proponer_tarea`, `enlazar_notas`, `agregar_referencia`, `crear_comentario` y `responder_comentario`) no fallan: el contenido se cifra de extremo a extremo y espera en un buzón que solo tu app puede abrir. El asistente recibe `encolado: true` y debe decirte que llegará a tu app (los borradores, a la bandeja) cuando abras MyNotes.Science; si no lo abres, caduca a los 30 días. Las lecturas, `practicar`, `ejecutar_celda`, `invitar_alumnos` y lo que pide confirmación siguen necesitando la app abierta.
 
 ## 1. Conectar el servidor MCP
 
