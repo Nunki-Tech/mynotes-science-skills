@@ -258,9 +258,11 @@ El trabajo lo hace un computador de la cuenta con «Aceptar encargos de mis disp
 | `cambio_revision_borrador` | `comunidad:crear` | `publicacionId`, `cambioId`, `decisiones` (por bloque: `aceptar` \| `dejar`), `elecciones?` (por choque: `mia` \| `propuesta`), `mensaje?` (≤500) | Abre la revisión con eso puesto; **no aplica ni rechaza**. |
 | `versiones_listar` | `comunidad:leer` | `publicacionId`, `limit?` (1–50), `offset?` | Versiones con autor, fecha y mensaje. |
 | `version_leer` | `comunidad:leer` | `publicacionId`, `versionId` | Contenido de una versión, recortado si es largo. |
+| `comentarios_comunidad_leer` | `comunidad:leer` | `publicacionId`, `cambioId?`, `limit?` (1–50), `offset?` | Comentarios de una publicación o, con `cambioId`, de una propuesta de cambios. Texto de otras personas, a veces recortado. |
+| `comentario_comunidad_borrador` | `comunidad:crear` | `publicacionId`, `texto` (≤2000), `cambioId?`, `bloqueId?` (obligatorio con `cambioId`), `padreId?` | Deja el comentario escrito en la app; **no publica**. |
 | `consultar_moderacion_propia` | `comunidad:leer` | `idPublicacion` | Estado, motivo y si se puede reclamar. Solo publicaciones propias. |
 | `consultar_conservacion_pro` | `comunidad:leer` | — | Plazo y espacio tras dejar Pro, y qué publicaciones están marcadas. |
-| `preparar_denuncia` | `comunidad:leer` | `idPublicacion`, `motivo` (lista cerrada), `detalle?` | Rellena el formulario en la app; lo envía la persona. |
+| `preparar_denuncia` | `comunidad:leer` | `idPublicacion`, `motivo` (lista cerrada), `detalle?`, `comentarioId?`, `cambioId?` (solo con `comentarioId`) | Rellena el formulario en la app; lo envía la persona. |
 | `preparar_reclamacion_autor` | `comunidad:leer` | `idPublicacion`, `detalle` | Rellena la reclamación de una decisión; la envía la persona. |
 | `preparar_contranotificacion` | `comunidad:leer` | `avisoId`, `publicacionId?`, `detalle` | Rellena la respuesta a un aviso de derechos de autor; la envía la persona. |
 | `preparar_conservacion_pro` | `comunidad:leer` | `publicaciones` (ids, hasta 200) | Marca qué conservar; la persona lo guarda. |
