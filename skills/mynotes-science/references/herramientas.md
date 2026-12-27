@@ -250,6 +250,14 @@ El trabajo lo hace un computador de la cuenta con «Aceptar encargos de mis disp
 | `pregunta_leer` | `comunidad:leer` | `id` | `{ pregunta }` con sus respuestas y comentarios. |
 | `pregunta_borrador` | `comunidad:crear` | `titulo` (≤160), `texto`, `materia?`, `idioma?` (`es` \| `en`) | Deja un borrador en el equipo; **no publica**. Devuelve `ruta` para abrirlo. |
 | `respuesta_borrador` | `comunidad:crear` | `preguntaId`, `texto` | Igual, como respuesta a una pregunta. |
+| `publicacion_clonar` | `comunidad:crear` | `publicacionId`, `cuadernoId?` | Crea una copia privada tras confirmarlo la persona. Devuelve tipo, id local, origen y licencia. |
+| `copia_comparar` | `comunidad:leer` | `tipo` (`nota` \| `cuaderno` \| `test` \| `mazo`), `raiz` (id local) | Qué bloques cambió la persona respecto a lo clonado y si hay versión más nueva. |
+| `cambios_borrador` | `comunidad:crear` | `tipo`, `raiz`, `titulo` (≤120), `porQue?` (≤500), `bloquesMarcados?` (hasta 200) | Abre «Proponer cambios» con eso puesto; **no envía**. Usa los ids de `copia_comparar`. |
+| `cambios_listar` | `comunidad:leer` | `limit?` (1–50), `offset?` | Propuestas de cambios que la cuenta puede ver. |
+| `cambio_leer` | `comunidad:leer` | `publicacionId`, `cambioId` | Cada bloque con antes, ahora, propuesto y si choca. |
+| `cambio_revision_borrador` | `comunidad:crear` | `publicacionId`, `cambioId`, `decisiones` (por bloque: `aceptar` \| `dejar`), `elecciones?` (por choque: `mia` \| `propuesta`), `mensaje?` (≤500) | Abre la revisión con eso puesto; **no aplica ni rechaza**. |
+| `versiones_listar` | `comunidad:leer` | `publicacionId`, `limit?` (1–50), `offset?` | Versiones con autor, fecha y mensaje. |
+| `version_leer` | `comunidad:leer` | `publicacionId`, `versionId` | Contenido de una versión, recortado si es largo. |
 | `consultar_moderacion_propia` | `comunidad:leer` | `idPublicacion` | Estado, motivo y si se puede reclamar. Solo publicaciones propias. |
 | `consultar_conservacion_pro` | `comunidad:leer` | — | Plazo y espacio tras dejar Pro, y qué publicaciones están marcadas. |
 | `preparar_denuncia` | `comunidad:leer` | `idPublicacion`, `motivo` (lista cerrada), `detalle?` | Rellena el formulario en la app; lo envía la persona. |
