@@ -22,7 +22,7 @@ Skills ([Agent Skills](https://agentskills.io)) para que un asistente (Claude, C
 
 ## Herramientas del servidor
 
-Son 112 herramientas y 12 prompts; los argumentos exactos están en [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md).
+Son 130 herramientas y 12 prompts; los argumentos exactos están en [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md).
 
 | Área | Herramientas |
 |---|---|

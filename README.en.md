@@ -24,7 +24,7 @@ The skills are written in Spanish, with an English summary at the end of each `S
 
 ## Server tools
 
-There are 112 tools and 12 prompts; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
+There are 130 tools and 12 prompts; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
 
 | Area | Tools |
 |---|---|

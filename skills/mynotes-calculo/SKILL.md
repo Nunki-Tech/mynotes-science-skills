@@ -12,9 +12,9 @@ Requiere el servidor MCP conectado y la **app abierta** (ver **mynotes-science**
 
 | Herramientas | Permiso |
 |---|---|
-| `calcular`, `graficar` | `calculo:usar` |
+| `calcular`, `graficar`, `resolver_algebra`, `derivar_integrar`, `analizar_estructura`, `simular`, `mezclar_sustancias` | `calculo:usar` |
 | `buscar_formula`, `buscar_molecula` | `notas:leer` |
-| `insertar_formula`, `insertar_molecula` | `notas:crear` |
+| `insertar_formula`, `insertar_molecula`, `insertar_resultado_laboratorio` | `notas:crear` |
 | `describir_molecula` | `calculo:usar` (no lee notas) |
 
 ## Calcular
@@ -42,6 +42,14 @@ Requiere el servidor MCP conectado y la **app abierta** (ver **mynotes-science**
 - `buscar_molecula` (`consulta`): si la consulta es un SMILES válido busca por **subestructura**; si no, por texto en el título de la nota o en el SMILES.
 - `insertar_molecula` (`idNota`, `smiles`, `nombre?`, `comentario?`): propone un bloque de molécula al final de la nota, como borrador. El SMILES debe ser válido.
 - No inventes un SMILES de memoria para una molécula compleja: si dudas, dilo y pide confirmar la estructura.
+
+## Laboratorio
+
+- `resolver_algebra`: sistemas con pasos y fracciones exactas. Da `ecuaciones` **o** `matriz`, no las dos.
+- `derivar_integrar`: el resultado con cada regla aplicada. Para explicar un procedimiento, mejor que `calcular`.
+- `simular`: un modelo de física, química o estadística con sus parámetros; los que salen de rango se rechazan.
+- `mezclar_sustancias`: solo conoce reacciones comprobadas. Si responde «No lo sé», dilo así y no completes con tu memoria. Si avisa de peligro, transmite el aviso sin añadir cantidades ni pasos.
+- `insertar_resultado_laboratorio`: propone añadir el resultado a una nota; pasa por la bandeja.
 
 ## Qué no hacer
 

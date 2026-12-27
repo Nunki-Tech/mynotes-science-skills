@@ -25,6 +25,7 @@ Argumentos exactos (con `?` los opcionales) y lo que devuelven. Si el cliente mu
 | `etiquetar_nota` | `idNota`, `etiquetas` (hasta 50, de 1 a 60 caracteres) | **Reemplaza** la lista de etiquetas. |
 | `fijar_nota` | `idNota`, `fijada` (booleano) | Directo. |
 | `leer_tablero` | `idNota` | Tablero en el formato de `mynotes://ayuda/tablero`. |
+| `proponer_marcas_nota` | `idNota`, `propuestas` (`bloqueId`, `inicio`, `fin`, `textoEsperado`, `trazo`, `color`, `motivo`) | Propone marcas de lectura sobre el texto; la persona acepta o descarta cada una. Permiso `notas:crear`. |
 
 ## Estudio (permiso `estudio:*`)
 
@@ -205,6 +206,17 @@ El trabajo lo hace un computador de la cuenta con «Aceptar encargos de mis disp
 | `pedir_encargo_computador` | `notas:editar` | `tipo` (`transcribir` \| `tarjetas` \| `test` \| `resumen` \| `leer-pdf` \| `formulas`), `origenId`, `computador?` (nombre), `idioma?` (`es` \| `en`) | `{ origenId, tipo, computador, estado, enLinea }`. `origenId` es la grabación (`transcribir`), la nota (`tarjetas`, `test`, `resumen`) o la huella SHA-256 del PDF guardado en la app (`leer-pdf`, `formulas`). Si hay varios computadores y no se indica cuál, puede pedir que lo elijas. |
 | `cancelar_encargo_computador` | `notas:editar` | `origenId` | `{ origenId, estado }`. No borra el origen. |
 
+## Laboratorio (app abierta)
+
+| Herramienta | Permiso | Argumentos | Devuelve / efecto |
+|---|---|---|---|
+| `resolver_algebra` | `calculo:usar` | `ecuaciones` o `matriz` (solo uno), `metodo?` (`gauss` \| `gauss-jordan` \| `cramer` \| `inversa` \| `minimos-cuadrados`) | Solución exacta en fracciones, clasificación y pasos. |
+| `derivar_integrar` | `calculo:usar` | `operacion` (`derivar` \| `integrar` \| `integral_definida`), `expresion`, `variable?`, `desde?`, `hasta?` | Resultado con los pasos. |
+| `analizar_estructura` | `calculo:usar` | `entrada`, `tipo?` (`formula` \| `smiles`) | Con fórmula: Hill, átomos, carga y masa molar. Con SMILES solo dice si es válido. |
+| `simular` | `calculo:usar` | `modeloId`, `parametros?`, `pasos?` (1–600), `delta?` | Lecturas del modelo. Un `modeloId` desconocido devuelve la lista de los válidos. |
+| `mezclar_sustancias` | `calculo:usar` | `sustancias` (2–6), `condicion?` (`mezcla` \| `calentamiento` \| `ignicion`), `mmol?` | Reacción comprobada, «sin reacción», aviso de peligro sin cantidades, o «No lo sé». |
+| `insertar_resultado_laboratorio` | `notas:crear` | `idNota`, `contenidoMarkdown`, `titulo?`, `comentario?` | Borrador en la bandeja; la nota no cambia hasta que la persona lo acepta. |
+
 ## Láminas y reacciones (app abierta)
 
 | Herramienta | Permiso | Argumentos | Efecto |
@@ -233,6 +245,17 @@ El trabajo lo hace un computador de la cuenta con «Aceptar encargos de mis disp
 |---|---|---|---|
 | `buscar_comunidad` | `comunidad:leer` | `texto?`, `materia?`, `nivel?`, `tipo?`, `orden?`, `limit?`, `offset?` | Publicaciones compartidas; solo lectura. |
 | `leer_publicacion_comunidad` | `comunidad:leer` | `id` | Detalle de una publicación. |
+| `votar_publicacion_comunidad` | `comunidad:votar` | `id`, `meSirve` (booleano) | Fija el «Me sirve» en nombre de la persona; repetir no lo deshace. |
+| `preguntas_buscar` | `comunidad:leer` | `texto?`, `materia?`, `estado?` (`todas` \| `sin_responder` \| `resueltas` \| `mias`), `limit?` (1–50), `offset?` | `{ preguntas, total }`. Úsala antes de preparar una pregunta: puede estar respondida. |
+| `pregunta_leer` | `comunidad:leer` | `id` | `{ pregunta }` con sus respuestas y comentarios. |
+| `pregunta_borrador` | `comunidad:crear` | `titulo` (≤160), `texto`, `materia?`, `idioma?` (`es` \| `en`) | Deja un borrador en el equipo; **no publica**. Devuelve `ruta` para abrirlo. |
+| `respuesta_borrador` | `comunidad:crear` | `preguntaId`, `texto` | Igual, como respuesta a una pregunta. |
+| `consultar_moderacion_propia` | `comunidad:leer` | `idPublicacion` | Estado, motivo y si se puede reclamar. Solo publicaciones propias. |
+| `consultar_conservacion_pro` | `comunidad:leer` | — | Plazo y espacio tras dejar Pro, y qué publicaciones están marcadas. |
+| `preparar_denuncia` | `comunidad:leer` | `idPublicacion`, `motivo` (lista cerrada), `detalle?` | Rellena el formulario en la app; lo envía la persona. |
+| `preparar_reclamacion_autor` | `comunidad:leer` | `idPublicacion`, `detalle` | Rellena la reclamación de una decisión; la envía la persona. |
+| `preparar_contranotificacion` | `comunidad:leer` | `avisoId`, `publicacionId?`, `detalle` | Rellena la respuesta a un aviso de derechos de autor; la envía la persona. |
+| `preparar_conservacion_pro` | `comunidad:leer` | `publicaciones` (ids, hasta 200) | Marca qué conservar; la persona lo guarda. |
 | `leer_transcripcion_grabacion` | `notas:leer` | `grabacionId` | Transcripción guardada, con marcas de tiempo (app abierta). |
 
 ## Confirmaciones y plazos
