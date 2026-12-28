@@ -80,6 +80,10 @@ Acciones (`estudio:editar`, directas y **deshacibles**):
 - `reiniciar_tarjeta` (`idTarjeta`): la deja como nueva y pendiente hoy y **borra su programación FSRS y su historial propio** (las estadísticas globales se conservan). Hazlo solo si la persona lo pide.
 - Ambas se encolan con la app cerrada (`encolado: true`): se aplicarán al abrirla; no digas que ya están hechas.
 
+`eliminar_tarjeta` (`idTarjeta`, permiso `estudio:editar`) quita la tarjeta del mazo y permite restaurarla desde el registro de la app. La app siempre presenta confirmación explícita; si se rechaza, no se borra nada. Requiere la app abierta y nunca se encola.
+
+`empezar_practica_libre` (`mazo` **o** `notaId` **o** `cuadernoId`, exactamente uno; permiso `estudio:leer`) abre la sesión libre correspondiente en la app y devuelve `{ cantidad }`. Si no hay tarjetas, la app informa el error; esta sesión no modifica vencimientos y requiere la app abierta.
+
 ### `practicar`: una tarjeta por llamada
 
 1. Sin `idTarjeta` (y `idMazo?` para limitar): devuelve la siguiente tarjeta pendiente, **solo el anverso**.

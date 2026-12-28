@@ -100,6 +100,8 @@ Usa `crear_propuesta` y `comentar_propuesta` solo si la persona lo pide y tras e
 | `repasos_pendientes` | `estudio:leer` | `idMazo?`, `cursor?` | Cola de hoy por mazo y tiempo estimado; sin texto de tarjetas. |
 | `estadisticas_estudio` | `estudio:leer` | `dias?`, `periodo?` | Estados, retención real y objetivo, racha, carga a 14 días, temas flojos. |
 | `suspender_tarjeta` | `estudio:editar` | `idTarjeta`, `suspender?` | Directo, deshacible, encolable. |
+| `eliminar_tarjeta` | `estudio:editar` | `idTarjeta` | Quita del mazo tras confirmación explícita en la app (siempre, aunque haya aceptación automática); se puede restaurar desde el registro. Requiere app abierta; no se encola. |
+| `empezar_practica_libre` | `estudio:leer` | exactamente uno: `mazo`, `notaId` o `cuadernoId` | Abre práctica libre en la app y devuelve `{ cantidad }`. No altera vencimientos; requiere app abierta. |
 | `reiniciar_tarjeta` | `estudio:editar` | `idTarjeta` | Deja la tarjeta como nueva; directo, deshacible, encolable. |
 | `practicar` | `estudio:editar` | `idMazo?`, `idTarjeta?`, `revelar?`, `calificacion?` (1–4) | Una tarjeta por llamada; `calificacion` registra FSRS. No encolable. |
 | `iniciar_pomodoro` | `estudio:editar` | `modo?` (`pomodoro` \| `personalizado` \| `sin-limite`), `preajuste?` (`25-5` \| `50-10` \| `libre` \| `personalizado`), `duracionMinutos?`, `descansoCortoMinutos?`, `descansoLargoMinutos?`, `ciclosHastaLargo?`, `etiqueta?`, `idNota?` | Inicia el temporizador con ciclo, descansos, tema y nota asociada opcionales. No inicia otro si ya hay uno activo. |
