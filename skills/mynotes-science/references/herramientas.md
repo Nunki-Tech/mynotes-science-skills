@@ -126,7 +126,7 @@ Prompt `resumir_lectura` (`idLectura`, `desde`, `hasta`, `texto`).
 | `calcular` | `calculo:usar` | `expresion`, `operacion?` (`simplificar`, `derivar`, `integrar`, `resolver`, `evaluar`, `unidades`), `variable?`, `unidadDestino?` | Resultado del CAS local o de la calculadora. |
 | `graficar` | `calculo:usar` | `expresion?`, `datos?`, `csv?`, `desde?`, `hasta?`, `titulo?` | Puntos y descripción de la gráfica. |
 | `buscar_formula` | `notas:leer` | `consulta`, `cuadernoId?`, `cursor?` | Fórmulas encontradas en notas. |
-| `insertar_formula` | `notas:crear` | `idNota`, `latex`, `enBloque?`, `comentario?` | Borrador en la bandeja. No encolable. |
+| `insertar_formula` | `notas:crear` | `idNota`, `latex`, `enBloque?`, `recuadrada?`, `comentario?` | Borrador en la bandeja. No encolable. |
 | `describir_molecula` | `calculo:usar` | `smiles?`, `formula?` | Fórmula, masa molar y propiedades. |
 | `buscar_molecula` | `notas:leer` | `consulta`, `cursor?` | Por subestructura (SMILES) o por texto. |
 | `insertar_molecula` | `notas:crear` | `idNota`, `smiles`, `nombre?`, `comentario?` | Borrador en la bandeja. No encolable. |

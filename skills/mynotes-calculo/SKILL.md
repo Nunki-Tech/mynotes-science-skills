@@ -33,7 +33,7 @@ Requiere el servidor MCP conectado y la **app abierta** (ver **mynotes-science**
 ## Fórmulas en las notas
 
 - `buscar_formula` (`consulta`, `cuadernoId?`, `cursor?`): busca por estructura matemática o por texto LaTeX en las notas. Luego `leer_nota` con el id devuelto.
-- `insertar_formula` (`idNota`, `latex`, `enBloque?`, `comentario?`): **propone** añadir la fórmula al final de una nota de documento; llega como borrador a la bandeja y la nota no cambia hasta que la persona lo acepte. Requiere la app abierta (no se encola).
+- `insertar_formula` (`idNota`, `latex`, `enBloque?`, `recuadrada?` — recuadro a mano para un resultado final, solo en bloque —, `comentario?`): **propone** añadir la fórmula al final de una nota de documento; llega como borrador a la bandeja y la nota no cambia hasta que la persona lo acepte. Requiere la app abierta (no se encola).
 - Escribe LaTeX limpio: sin `$` envolventes en `latex`; `enBloque: true` para `$$…$$`.
 
 ## Química
