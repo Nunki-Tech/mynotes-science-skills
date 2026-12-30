@@ -289,7 +289,7 @@ Cuando la app pregunta a la persona, la llamada puede tardar hasta unos 50 segun
 
 | Herramienta | Argumentos | Devuelve |
 |---|---|---|
-| `mi_cuenta` | — | `{ plan: { clave, nombre }, estado, periodo?, funciones, mcp: { usadas, limite, restantes, reinicio } }`: plan, funciones activas y llamadas MCP del día. Sin correos ni datos personales. |
+| `mi_cuenta` | — | `{ plan: { clave, nombre }, estado, periodo?, funciones, mcp: { usadas, limite, restantes, reinicio }, espacio: { salas, buzon, comunidad, nube } }`: plan, funciones activas, llamadas MCP del día y espacio usado y permitido en bytes. Sin correos ni datos personales. |
 | `mis_creditos` | — | `{ saldo, reservado, deuda, cupoPeriodo, consumoMes, vence?, recargas: { cantidad, creditos } }` |
 
 **Cuota diaria.** Cada llamada a cualquier herramienta consume una de la cuota MCP del día (Gratis 200, Pro 2000, Institución 10 000; se reinicia a medianoche UTC). Agrupa el trabajo: busca una vez y lee solo lo necesario.
