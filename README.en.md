@@ -24,13 +24,13 @@ The skills are written in Spanish, with an English summary at the end of each `S
 
 ## Server tools
 
-There are 142 tools and 12 prompts; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
+There are 148 tools and 12 prompts; exact arguments are in [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md) (in Spanish).
 
 | Area | Tools |
 |---|---|
 | Notes, reports and notebooks | `buscar_notas`, `leer_nota`, `listar_cuadernos`, `crear_nota`, `crear_informe`, `importar_markdown`, `editar_nota`, `editar_identificacion_informe`, `borrar_nota`, `crear_cuaderno`, `renombrar_cuaderno`, `mover_nota`, `etiquetar_nota`, `fijar_nota`, `leer_tablero` |
-| Drafts and study | `proponer_borrador`, `crear_tarjetas`, `editar_tarjetas`, `leer_mazo`, `leer_test`, `leer_banco_preguntas`, `leer_resultados_estudio`, `listar_mazos`, `listar_tests`, `repasos_pendientes`, `estadisticas_estudio`, `practicar`, `empezar_practica_libre`, `suspender_tarjeta`, `eliminar_tarjeta`, `reiniciar_tarjeta` |
-| Pomodoro and Today | `iniciar_pomodoro`, `pausar_pomodoro`, `estado_pomodoro`, `leer_hoy` |
+| Drafts and study | `proponer_borrador`, `crear_tarjetas`, `editar_tarjetas`, `leer_mazo`, `leer_test`, `leer_banco_preguntas`, `leer_resultados_estudio`, `listar_mazos`, `listar_tests`, `repasos_pendientes`, `estadisticas_estudio`, `practicar`, `empezar_practica_libre`, `suspender_tarjeta`, `eliminar_tarjeta`, `eliminar_mazo`, `mover_mazo`, `mover_tarjetas`, `tests_estadisticas`, `reiniciar_tarjeta` |
+| Pomodoro and Today | `iniciar_pomodoro`, `pausar_pomodoro`, `estado_pomodoro`, `ver_acuario`, `mover_elemento_acuario`, `leer_hoy` |
 | Calculation and chemistry | `calcular`, `graficar`, `buscar_formula`, `insertar_formula`, `describir_molecula`, `buscar_molecula`, `insertar_molecula` |
 | Comments | `leer_comentarios`, `crear_comentario`, `responder_comentario`, `resolver_comentario`, `borrar_comentario` |
 | Readings | `listar_lecturas`, `leer_lectura`, `leer_marcas`, `crear_marca` |

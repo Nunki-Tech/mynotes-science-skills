@@ -22,13 +22,13 @@ Skills ([Agent Skills](https://agentskills.io)) para que un asistente (Claude, C
 
 ## Herramientas del servidor
 
-Son 142 herramientas y 12 prompts; los argumentos exactos están en [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md).
+Son 148 herramientas y 12 prompts; los argumentos exactos están en [`references/herramientas.md`](skills/mynotes-science/references/herramientas.md).
 
 | Área | Herramientas |
 |---|---|
 | Notas, informes y cuadernos | `buscar_notas`, `leer_nota`, `listar_cuadernos`, `crear_nota`, `crear_informe`, `importar_markdown`, `editar_nota`, `editar_identificacion_informe`, `borrar_nota`, `crear_cuaderno`, `renombrar_cuaderno`, `mover_nota`, `etiquetar_nota`, `fijar_nota`, `leer_tablero` |
-| Borradores y estudio | `proponer_borrador`, `crear_tarjetas`, `editar_tarjetas`, `leer_mazo`, `leer_test`, `leer_banco_preguntas`, `leer_resultados_estudio`, `listar_mazos`, `listar_tests`, `repasos_pendientes`, `estadisticas_estudio`, `practicar`, `empezar_practica_libre`, `suspender_tarjeta`, `eliminar_tarjeta`, `reiniciar_tarjeta` |
-| Pomodoro y Hoy | `iniciar_pomodoro`, `pausar_pomodoro`, `estado_pomodoro`, `leer_hoy` |
+| Borradores y estudio | `proponer_borrador`, `crear_tarjetas`, `editar_tarjetas`, `leer_mazo`, `leer_test`, `leer_banco_preguntas`, `leer_resultados_estudio`, `listar_mazos`, `listar_tests`, `repasos_pendientes`, `estadisticas_estudio`, `practicar`, `empezar_practica_libre`, `suspender_tarjeta`, `eliminar_tarjeta`, `eliminar_mazo`, `mover_mazo`, `mover_tarjetas`, `tests_estadisticas`, `reiniciar_tarjeta` |
+| Pomodoro y Hoy | `iniciar_pomodoro`, `pausar_pomodoro`, `estado_pomodoro`, `ver_acuario`, `mover_elemento_acuario`, `leer_hoy` |
 | Cálculo y química | `calcular`, `graficar`, `buscar_formula`, `insertar_formula`, `describir_molecula`, `buscar_molecula`, `insertar_molecula` |
 | Comentarios | `leer_comentarios`, `crear_comentario`, `responder_comentario`, `resolver_comentario`, `borrar_comentario` |
 | Lecturas | `listar_lecturas`, `leer_lectura`, `leer_marcas`, `crear_marca` |
