@@ -106,7 +106,7 @@ Usa `crear_propuesta` y `comentar_propuesta` solo si la persona lo pide y tras e
 | `mover_tarjetas` | `estudio:editar` | `idsTarjeta` (hasta 200), `idMazo` | Mueve tarjetas a otro mazo conservando el historial; o todas o ninguna. Deshacible. |
 | `tests_estadisticas` | `estudio:leer` | `cuadernoId?`, `etiquetas?`, `testId?`, `periodo?` (`30`, `90`, `365`), `modo?` | Resumen, evolución, medias por cuaderno, etiqueta, tema y tipo, y preguntas más falladas por identificador. Sin respuestas ni enunciados. |
 | `ver_acuario` | `estudio:leer` | ninguno | Elementos desbloqueados, cuáles están colocados y cuántas sesiones faltan para el siguiente. Sin sesiones, temas ni notas. |
-| `mover_elemento_acuario` | `estudio:editar` | `idElemento`, `x` (0 a 100), `y` | Coloca o mueve algo ya desbloqueado (agua: `y` 0 a 77,5; arena y superficie: 65 a 100). No durante el enfoque. Deshacible. |
+| `mover_elemento_acuario` | `estudio:editar` | `idElemento`, `x` (0 a 100), `y` | Coloca o mueve algo ya desbloqueado (agua: `y` 19,34 a 77,5; arena: 82,5 a 92,5; superficie: 65). No durante el enfoque. Deshacible. |
 | `empezar_practica_libre` | `estudio:leer` | exactamente uno: `mazo`, `notaId` o `cuadernoId` | Abre práctica libre en la app y devuelve `{ cantidad }`. No altera vencimientos; requiere app abierta. |
 | `reiniciar_tarjeta` | `estudio:editar` | `idTarjeta` | Deja la tarjeta como nueva; directo, deshacible, encolable. |
 | `practicar` | `estudio:editar` | `idMazo?`, `idTarjeta?`, `revelar?`, `calificacion?` (1–4) | Una tarjeta por llamada; `calificacion` registra FSRS. No encolable. |
